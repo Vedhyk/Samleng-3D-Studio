@@ -1,0 +1,149 @@
+{
+  "status": "Editorial timing. Conform cards to native speech starts in episode_audio.speech.",
+  "fps": 30,
+  "frames": 1620,
+  "events": {"teaser_release": 13, "teaser_warm": 16, "press_contact": 122, "press_latched": 136, "reveal": 211, "boil_visible": 466, "water_low": 826, "pull_weakens": 983, "main_release": 1071, "main_up": 1074, "prediction_release_B": 1477},
+  "shots": [
+    {"shot": "hook", "first": 1, "last": 90, "picture": "Front macro. Lever down, COOK lit. Snap up at F13 and light WARM at F16. Keep both labels visible.", "audio": "Dry click at F13. Give the transient space."},
+    {"shot": "reset", "first": 91, "last": 210, "picture": "Match the housing to an earlier moment. Mark REPLAY briefly. A fingertip contacts the paddle before it moves.", "audio": "Quiet press at F136. No transition effect."},
+    {"shot": "latch", "first": 211, "last": 330, "picture": "Follow the rod through one cutaway. Reveal the already engaged magnet and ferrite under the pot.", "audio": "No second press sound. Hold on the contact."},
+    {"shot": "tension", "first": 331, "last": 465, "picture": "Keep the same axis. Trace the stretched spring down to its fixed anchor. Then show the closed cook contact.", "audio": "Let the question land cleanly."},
+    {"shot": "boil", "first": 466, "last": 600, "picture": "Hold the waterline and thermal latch in one shot. Show a steady water reading.", "audio": "Bring up bubbling with visible bubbles."},
+    {"shot": "steam", "first": 601, "last": 690, "picture": "Follow one bubble up. Match it to a wisp of escaping steam. Hold the water temperature steady.", "audio": "Keep bubbling below the voice."},
+    {"shot": "water", "first": 691, "last": 825, "picture": "Show water entering grains and steam escaping. Lower the upper surface toward the rice.", "audio": "Fade bubbles with the falling level."},
+    {"shot": "base", "first": 826, "last": 910, "picture": "Switch the pointer from WATER to POT BASE. Raise a relative gauge. Keep the disc fixed to the base.", "audio": "Bubbles end. No electrical zap."},
+    {"shot": "pull", "first": 911, "last": 1050, "picture": "Hold on the marked magnet and ferrite. Shrink the attraction arrows.", "audio": "Finish the phrase before the release."},
+    {"shot": "release", "first": 1051, "last": 1140, "picture": "Same camera. Magnet drops, spring contracts and lever rises together F1071\u20131074. Keep gap clear through F1085.", "audio": "No speech F1051\u20131085. Main mechanical click F1071."},
+    {"shot": "warm", "first": 1141, "last": 1260, "picture": "Cut back to the panel. COOK dark, WARM lit. Briefly connect it to the open high-heat contact.", "audio": "No reward chime."},
+    {"shot": "predict", "first": 1261, "last": 1470, "picture": "Split view of two identical mechanisms at different stages. A has boiling water. B has a hotter base and little free water. Both latched.", "audio": "Voice then a prediction pause. Keep sides quiet."},
+    {"shot": "answer", "first": 1471, "last": 1620, "picture": "B releases while A stays latched. Cut back to the exterior.", "audio": "B click F1477. Name the winner after the sound."}
+  ],
+  "cards": [
+    {"id": 1, "shot": "hook", "first": 1, "last": 90, "text": "What makes a rice cooker\nclick all by itself?"},
+    {"id": 2, "shot": "reset", "first": 91, "last": 131, "text": "Push the lever down."},
+    {"id": 3, "shot": "reset", "first": 132, "last": 172, "text": "Take your hand away."},
+    {"id": 4, "shot": "reset", "first": 173, "last": 210, "text": "What holds it there?"},
+    {"id": 5, "shot": "latch", "first": 211, "last": 270, "text": "Under the pot,\na permanent magnet"},
+    {"id": 6, "shot": "latch", "first": 271, "last": 330, "text": "grips a heat-sensitive disc."},
+    {"id": 7, "shot": "tension", "first": 331, "last": 388, "text": "The spring is pulling\nthe other way."},
+    {"id": 8, "shot": "tension", "first": 389, "last": 465, "text": "So why does the magnet\nlet go?"},
+    {"id": 9, "shot": "boil", "first": 466, "last": 529, "text": "At sea level, water boils"},
+    {"id": 10, "shot": "boil", "first": 530, "last": 600, "text": "at about 100 degrees Celsius."},
+    {"id": 11, "shot": "steam", "first": 601, "last": 690, "text": "Heat keeps turning water\ninto steam."},
+    {"id": 12, "shot": "water", "first": 691, "last": 758, "text": "The rice absorbs water, too."},
+    {"id": 13, "shot": "water", "first": 759, "last": 809, "text": "As the free water runs low,"},
+    {"id": 14, "shot": "base", "first": 810, "last": 910, "text": "the bottom of the pot\ncan finally get hotter."},
+    {"id": 15, "shot": "pull", "first": 911, "last": 964, "text": "The disc is made of ferrite."},
+    {"id": 16, "shot": "pull", "first": 965, "last": 1050, "text": "As it gets hotter,\nthe magnetic pull weakens."},
+    {"id": 17, "shot": "release", "first": 1086, "last": 1140, "text": "The spring wins."},
+    {"id": 18, "shot": "warm", "first": 1141, "last": 1189, "text": "That cuts the high heat."},
+    {"id": 19, "shot": "warm", "first": 1190, "last": 1260, "text": "This cooker switches\nto warm."},
+    {"id": 20, "shot": "predict", "first": 1261, "last": 1320, "text": "Which one clicks next?"},
+    {"id": 21, "shot": "predict", "first": 1321, "last": 1383, "text": "A still has boiling water."},
+    {"id": 22, "shot": "predict", "first": 1384, "last": 1440, "text": "B has the hotter base."},
+    {"id": 23, "shot": "answer", "first": 1490, "last": 1554, "text": "B. The switch senses heat."},
+    {"id": 24, "shot": "answer", "first": 1555, "last": 1620, "text": "It never tests the rice."}
+  ],
+  "takes": [
+    [1],
+    [2, 3, 4],
+    [5, 6],
+    [7, 8],
+    [9, 10],
+    [11],
+    [12],
+    [13, 14],
+    [15, 16],
+    [17],
+    [18, 19],
+    [20],
+    [21],
+    [22],
+    [23, 24]
+  ],
+  "holds": [
+    [1, 12],
+    [16, 23],
+    [351, 465],
+    [928, 982],
+    [1074, 1140],
+    [1540, 1620]
+  ],
+  "production": {
+  "slug": "rice-cooker-v4",
+  "builder": "build_rice_cooker_v4.py",
+  "deps": [
+    "rice_components.py",
+    "biomes.py",
+    "char_presets.py"
+  ],
+  "assets": [
+    "tmp/pbr_assets/wood_diff.jpg",
+    "tmp/pbr_assets/wood_nor.jpg",
+    "tmp/pbr_assets/wood_rough.jpg"
+  ],
+  "question": "Why does the switch click by itself?",
+  "payoff": "Heat weakens the latch, then the spring releases it.",
+  "physics": "The lever rises only as the return spring pulls the magnet away from the ferrite.",
+  "environment": "Tile kitchen with stoneware and wood counter",
+  "materials": "Gloss enamel, matte ferrite, metallic coil",
+  "camera": "Reveal the rod, track the waterline, lock the release close-up.",
+  "cover": "WHAT MAKES IT CLICK?",
+  "cover_frame": 58,
+  "title": "What makes a rice cooker click?",
+  "description": "A magnet holds the switch down. Watch the bottom of the pot to see what lets it go.",
+  "impacts": [
+    [
+      "teaser_release",
+      "click",
+      -23
+    ],
+    [
+      "press_latched",
+      "click-soft",
+      -27
+    ],
+    [
+      "main_release",
+      "click",
+      -21
+    ],
+    [
+      "prediction_release_B",
+      "click",
+      -23
+    ]
+  ],
+  "water": [
+    "boil_visible",
+    "water_low"
+  ],
+  "checks": [
+    "teaser_release",
+    "press_latched",
+    "main_release",
+    "prediction_release_B"
+  ],
+  "order": [
+    [
+      "teaser_release",
+      "teaser_warm",
+      "press_contact",
+      "press_latched",
+      "reveal",
+      "boil_visible",
+      "water_low",
+      "pull_weakens",
+      "main_release",
+      "main_up",
+      "prediction_release_B"
+    ]
+  ],
+  "stills": [
+    129,
+    1085,
+    1540
+  ],
+  "overlay": "rice"
+}
+}

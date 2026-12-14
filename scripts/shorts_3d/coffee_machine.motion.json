@@ -1,0 +1,4 @@
+{
+  "pump": {"object": "GaugeNeedle", "window": [-2, 18], "axis": "x", "min_px": 15},
+  "crema": {"object": "CremaLayer", "window": [-12, 15], "axis": "-y", "min_px": 15}
+}

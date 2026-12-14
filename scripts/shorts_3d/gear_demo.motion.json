@@ -1,0 +1,4 @@
+{
+  "engage": {"object":"Index", "window":[-1,5], "axis":"x", "min_px":10},
+  "stop": {"object":"Index", "window":[-6,0], "axis":"x", "min_px":10}
+}

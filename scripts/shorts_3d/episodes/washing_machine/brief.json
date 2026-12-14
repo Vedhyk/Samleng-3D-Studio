@@ -1,0 +1,23 @@
+{
+  "subject": "washing_machine",
+  "domain": "Rotational motion",
+  "camera_preset": "orbit",
+  "lighting_profile": "product_studio",
+  "materials": ["brushed_steel", "borosilicate_glass", "clear_water"],
+  "creative_brief": {
+    "curiosity": "How does a front-load drum spin at 1200 RPM without shaking across the floor?",
+    "visual_hook": "Muted first second shows off-center load wobbling, then fluid balance ring stabilizing the drum.",
+    "hidden_mechanism": "Liquid-filled balance ring + suspension dampers counteract centrifugal imbalance during high-speed spin.",
+    "visual_proof": "Locked front cutaway showing ball/fluid mass shifting opposite the heavy wet load.",
+    "creative_differentiation": "Slow-motion strobe freeze on the balance ring counter-weight inside a spinning drum.",
+    "payoff": "Viewer sees how passive fluid/ball balance rings cancel out centrifugal wobble automatically.",
+    "weakest_shot": "Transition from slow wash tumble to 1200 RPM spin stabilization.",
+    "concepts": [
+      {"title": "Fluid balance ring counteracting drum wobble"},
+      {"title": "Direct-drive stator magnetic torque on drum"},
+      {"title": "Drain pump and lint trap water evacuation"}
+    ],
+    "selected_concept": 0,
+    "selection_reason": "High visual curiosity hook and unmistakable rotational physics proof."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "subject": "coffee_machine",
+  "domain": "Fluid system",
+  "camera_preset": "cutaway",
+  "lighting_profile": "kitchen_daylight",
+  "materials": ["brushed_steel", "borosilicate_glass", "coffee_liquid"],
+  "creative_brief": {
+    "curiosity": "Why does espresso come out thick and golden instead of watery drip coffee?",
+    "visual_hook": "Muted first second shows 9-bar pressure gauge spiking as dark crema jets into glass.",
+    "hidden_mechanism": "Thermoblock coil superheats water while rotary/vibratory pump forces 9-bar pressure through tamped puck.",
+    "visual_proof": "Cutaway cross-section of portafilter showing water front pushing through compressed coffee grounds.",
+    "creative_differentiation": "Side-by-side fine vs coarse grind resistance in the same cutaway chamber.",
+    "payoff": "Viewer understands that grind resistance + 9-bar pump pressure creates crema emulsification.",
+    "weakest_shot": "Match cut from exterior chrome housing into internal brass boiler pipe.",
+    "concepts": [
+      {"title": "9-bar boiler and pump pressure buildup"},
+      {"title": "Water path from reservoir to espresso cup"},
+      {"title": "Fine vs coarse grind flow resistance comparison"}
+    ],
+    "selected_concept": 2,
+    "selection_reason": "Combines fluid path clarity with a clear visual before/after comparison."
+  }
+}

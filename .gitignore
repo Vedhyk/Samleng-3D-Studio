@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+.env.local
+runtime/
+tmp/
+dist/
+promo-video/export/
+__pycache__/
+.DS_Store
+*.log
+bin/
+server/go-edge-tts/edge-tts-sidecar

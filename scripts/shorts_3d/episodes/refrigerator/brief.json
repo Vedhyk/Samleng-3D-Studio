@@ -1,0 +1,23 @@
+{
+  "subject": "refrigerator",
+  "domain": "Heat transfer",
+  "camera_preset": "cutaway",
+  "lighting_profile": "interior_cutaway",
+  "materials": ["brushed_steel", "matte_abs", "clear_water"],
+  "creative_brief": {
+    "curiosity": "How does a fridge make the inside freezing cold while the back feels hot?",
+    "visual_hook": "Muted first second splits cold blue interior coils against glowing red rear condenser tubes.",
+    "hidden_mechanism": "Compressor pressurizes refrigerant gas, condenser dumps heat outside, expansion valve drops pressure to absorb interior heat.",
+    "visual_proof": "Animated pressure-drop pulse across the capillary expansion valve turning warm liquid into cold mist.",
+    "creative_differentiation": "Thermal color-coded refrigerant loop synchronized with compressor piston stroke.",
+    "payoff": "Viewer learns a fridge does not create cold; it pumps heat from inside to the room.",
+    "weakest_shot": "Rear condenser coil heat dissipation reveal without cluttering kitchen background.",
+    "concepts": [
+      {"title": "Compressor piston and condenser heat rejection"},
+      {"title": "Expansion valve pressure drop cooling loop"},
+      {"title": "Why leaving the fridge door open heats the room"}
+    ],
+    "selected_concept": 1,
+    "selection_reason": "Directly visualizes the phase-change heat transfer loop in one continuous cutaway."
+  }
+}

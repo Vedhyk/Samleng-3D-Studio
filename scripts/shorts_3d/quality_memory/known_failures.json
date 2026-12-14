@@ -1,0 +1,50 @@
+[
+  {
+    "id": "oil_matches_boils",
+    "category": "caption_timing",
+    "symptom": "Keyword 'oil' matched substring inside 'boils' in narration alignment.",
+    "root_cause": "Substring matching instead of exact word-boundary and beat-scoped matching.",
+    "guard": "speech_spans.match_frame() exact token + stage window check",
+    "regression_test": "test_product.py::ProductTest.test_oil_is_not_boils"
+  },
+  {
+    "id": "khmer_skill_routing_miss",
+    "category": "agent_routing",
+    "symptom": "Khmer 3D video prompts failed to trigger samleng-3d-shorts skill via skill_router_hook.sh.",
+    "root_cause": "Router only matched English keywords ('blender', '3d' + English video nouns).",
+    "guard": "scripts/skill_router_hook.sh khmerVideo && khmer3d matcher",
+    "regression_test": "test_next_episode.py::NextEpisodeTests.test_router_matches_nonadjacent_terms"
+  },
+  {
+    "id": "rubber_stamp_review",
+    "category": "quality_gate",
+    "symptom": "run_product.py --review accepted bare 'OK' strings without frame or measurement evidence.",
+    "root_cause": "review() only checked non-empty strings for the 4 keys.",
+    "guard": "run_product._validate_observation() rejects rubber stamps and requires frame/measurement evidence",
+    "regression_test": "test_next_episode.py::NextEpisodeTests.test_unreviewed_or_changed_preview_rejected"
+  },
+  {
+    "id": "static_mechanism_moving_background",
+    "category": "motion_qa",
+    "symptom": "product_audit.py passed a video where the target mechanism stayed static while background pixels and noise audio changed.",
+    "root_cause": "decode_check() only measured global core-band delta without target-object ROI verification.",
+    "guard": "run_product.py runs motion_probe.py and product_audit.decode_check() enforces roiDelta >= 1.0 on target ROI",
+    "regression_test": "test_product.py::ProductTest.test_static_mechanism_with_moving_background_rejected"
+  },
+  {
+    "id": "premature_magnet_release",
+    "category": "physics_order",
+    "symptom": "Mechanical release event occurred out of physical order relative to latch/trigger.",
+    "root_cause": "Missing event order validation in episode plan.",
+    "guard": "product_contract.validate() enforces physical event ordering and hold boundaries",
+    "regression_test": "test_next_episode.py::NextEpisodeTests.test_physics_and_hold_validation"
+  },
+  {
+    "id": "stale_render_cache",
+    "category": "render_cache",
+    "symptom": "Plan or dependency edits reused stale preview or final frames.",
+    "root_cause": "Missing dependency or media fingerprint check.",
+    "guard": "shot_render.fingerprint() + run_product.version() invalidates cache on plan/dep/media edits",
+    "regression_test": "test_next_episode.py::NextEpisodeTests.test_edit_requires_new_preview"
+  }
+]

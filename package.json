@@ -1,0 +1,25 @@
+{
+  "name": "samleng-3d-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Independent Blender 3D explainer-shorts studio (split from Samleng AI Studio).",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5183 --strictPort",
+    "build": "vite build",
+    "router:start": "node -e \"import('./server/nineRouterService.js').then(async m=>console.log(await m.startNineRouterProcess()))\"",
+    "tts:start": "bin/edge-tts-sidecar -addr 127.0.0.1:18766",
+    "setup:py": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+    "doctor": "node scripts/doctor.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "undici": "^7.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "vite": "^8.3.1"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "fps": 30,
+  "frames": 270,
+  "holds": [],
+  "events": {"pump": 18, "extract": 108, "crema": 195},
+  "shots": [
+    {"shot": "hook", "first": 1, "last": 90, "picture": "Cutaway espresso grouphead and pressure gauge. Pump engages and needle sweeps to 9 bar.", "audio": "Soft pump click on start."},
+    {"shot": "mechanism", "first": 91, "last": 174, "picture": "Cutaway portafilter shows pressurized water front pushing through fine coffee puck.", "audio": "Narration explains 9-bar resistance."},
+    {"shot": "payoff", "first": 175, "last": 270, "picture": "Espresso stream and golden crema layer rise inside borosilicate cup.", "audio": "Click accent at crema reveal."}
+  ],
+  "cards": [
+    {"id": 1, "first": 1, "last": 88, "shot": "hook", "text": "Why does espresso have\nthick crema?"},
+    {"id": 2, "first": 91, "last": 174, "shot": "mechanism", "text": "Nine bars force water\nthrough fine grounds."},
+    {"id": 3, "first": 196, "last": 270, "shot": "payoff", "text": "Nine bars emulsify\ncoffee oils."}
+  ],
+  "takes": [[1], [2], [3]],
+  "creative_brief": {
+    "curiosity": "Why does espresso come out thick and golden instead of watery drip coffee?",
+    "visual_hook": "Muted first second shows 9-bar pressure gauge spiking as dark crema jets into glass.",
+    "hidden_mechanism": "Thermoblock coil superheats water while pump forces 9-bar pressure through tamped puck.",
+    "visual_proof": "Cutaway cross-section of portafilter showing water front pushing through compressed coffee grounds.",
+    "creative_differentiation": "Cutaway grouphead + live 9-bar gauge sweep + rising crema layer in one continuous frame.",
+    "payoff": "Viewer understands that grind resistance + 9-bar pump pressure creates crema emulsification.",
+    "weakest_shot": "Match cut from grouphead pressure gauge into rising crema layer in the glass cup.",
+    "concepts": [
+      {"title": "9-bar boiler and pump pressure buildup"},
+      {"title": "Water path from reservoir to espresso cup"},
+      {"title": "Fine vs coarse grind flow resistance comparison"}
+    ],
+    "selected_concept": 2,
+    "selection_reason": "Combines fluid path clarity with a clear visual before/after comparison."
+  },
+  "production": {
+    "slug": "coffee-machine-v5",
+    "subject": "coffee_machine",
+    "builder": "build_coffee_machine.py",
+    "deps": [
+      "cinematography/__init__.py",
+      "cinematography/camera_profiles.py",
+      "cinematography/lighting_profiles.py",
+      "environments/__init__.py",
+      "environments/cafe_bar.py",
+      "materials/__init__.py",
+      "materials/pbr_presets.py"
+    ],
+    "assets": [],
+    "question": "Why does espresso have thick crema?",
+    "payoff": "Nine-bar pressure emulsifies coffee oils.",
+    "physics": "Pump builds 9-bar head pressure; water front traverses compacted coffee puck; espresso and crema rise in cup.",
+    "environment": "Brushed steel espresso grouphead cutaway with pressure gauge and borosilicate cup.",
+    "camera": "Shallow three-quarter cutaway transitioning slightly toward the portafilter and cup.",
+    "materials": "Brushed steel, anodized dark housing, machined brass portafilter, borosilicate glass, coffee liquid.",
+    "cover": "WHY ESPRESSO HAS CREMA",
+    "cover_frame": 215,
+    "title": "Why does espresso have thick crema?",
+    "description": "Inside a 9-bar espresso cutaway: how pump pressure forces water through compacted grounds to emulsify crema.",
+    "order": [["pump", "extract", "crema"]],
+    "checks": ["pump", "crema"],
+    "impacts": [["pump", "click-soft", -24], ["crema", "click", -22]],
+    "caption_y": 75,
+    "cover_y": 95,
+    "notes": [["crema", 270, 540, 1620, "9 BAR  •  CREMA EMULSION", "91EFFF"]]
+  }
+}

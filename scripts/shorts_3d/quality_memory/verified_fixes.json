@@ -1,0 +1,20 @@
+[
+  {
+    "id": "v5_p0_khmer_routing",
+    "addresses": "khmer_skill_routing_miss",
+    "files": ["scripts/skill_router_hook.sh", "scripts/shorts_3d/test_next_episode.py"],
+    "verify": "python3 -m unittest discover -s scripts/shorts_3d -p 'test_*.py'"
+  },
+  {
+    "id": "v5_p0_evidence_review",
+    "addresses": "rubber_stamp_review",
+    "files": ["scripts/shorts_3d/run_product.py", "scripts/shorts_3d/test_next_episode.py"],
+    "verify": "python3 -m unittest discover -s scripts/shorts_3d -p 'test_*.py'"
+  },
+  {
+    "id": "v5_p0_object_motion_qa",
+    "addresses": "static_mechanism_moving_background",
+    "files": ["scripts/shorts_3d/run_product.py", "scripts/shorts_3d/episode_finish.py", "scripts/shorts_3d/product_audit.py", "scripts/shorts_3d/test_product.py"],
+    "verify": "python3 -m unittest discover -s scripts/shorts_3d -p 'test_*.py'"
+  }
+]

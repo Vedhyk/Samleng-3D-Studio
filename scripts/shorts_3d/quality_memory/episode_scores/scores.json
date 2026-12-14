@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "coffee-machine-v5",
+    "subject": "coffee_machine",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.34,
+    "true_peak_dbtp": -2.35,
+    "peak_cps": 15.36
+  }
+]

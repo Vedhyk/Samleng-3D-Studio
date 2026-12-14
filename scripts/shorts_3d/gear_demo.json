@@ -1,0 +1,28 @@
+{
+  "fps":30,"frames":270,"holds":[],
+  "events":{"engage":12,"mesh":101,"stop":189},
+  "shots":[
+    {"shot":"question","first":1,"last":90,"picture":"Start both markers at twelve. Show opposite rotation.","audio":"Drive engages on first movement."},
+    {"shot":"follow","first":91,"last":168,"picture":"Follow the marked tooth past the mesh. Keep both hubs in view.","audio":"Quiet room air under the explanation."},
+    {"shot":"answer","first":169,"last":270,"picture":"Small mark returns to twelve. Large mark stops at six.","audio":"Stop click followed by the answer."}
+  ],
+  "cards":[
+    {"id":1,"first":1,"last":90,"shot":"question","text":"Which gear turns faster?"},
+    {"id":2,"first":91,"last":168,"shot":"follow","text":"Watch the two white marks."},
+    {"id":3,"first":190,"last":270,"shot":"answer","text":"The small gear turns twice as fast."}
+  ],
+  "takes":[[1],[2],[3]],
+  "production":{
+    "slug":"gear-ratio-study","builder":"build_gear_demo.py","deps":[],"assets":[],
+    "question":"Which gear turns faster?","payoff":"One full turn against a half turn.",
+    "physics":"Equal pitch, parallel shafts, external mesh. Enforce opposite signed angular travel in a two-to-one ratio.",
+    "environment":"Machined teaching panel with inset plate, scale marks and recessed screws.",
+    "camera":"Move from a shallow three-quarter angle to a front-on measurement view.",
+    "materials":"Brass drive, teal driven wheel, steel bearings and white index marks.",
+    "cover":"WHICH TURNS FASTER?","cover_frame":43,
+    "title":"Which gear turns faster?","description":"Follow the white marks through one turn of the smaller gear.",
+    "order":[["engage","mesh","stop"]],"checks":["engage","stop"],
+    "impacts":[["engage","click-soft",-25],["stop","click",-23]],
+    "caption_y":130,"cover_y":140,"notes":[["stop",270,540,1620,"1 TURN  /  HALF TURN","91EFFF"]]
+  }
+}

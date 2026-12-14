@@ -1,0 +1,6 @@
+{
+  "teaser_release":{"object":"Grip","window":[-1,3],"axis":"-y","min_px":45},
+  "press_latched":{"object":"Grip","window":[-14,0],"axis":"y","min_px":35},
+  "main_release":{"object":"Magnet","window":[-1,3],"axis":"y","min_px":45},
+  "prediction_release_B":{"object":"Magnet.002","window":[-1,3],"axis":"y","min_px":12}
+}
