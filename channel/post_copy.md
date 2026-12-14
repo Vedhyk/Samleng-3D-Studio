@@ -42,7 +42,7 @@ Add water. It vanishes.
 **Video:** A-frame cabin, variant 1 (`Why This Cabin Has No Side Walls`)
 
 **Video file path**
-- New render in this studio: `promo-video/export/complete-builds/<job-id>/video.mp4` (select **A-frame cabin** → **Create video**, then click **Video** to download; not rendered yet)
+- `/Users/mengkhy/DEVELOPER PROJECT/Samleng 3D Studio/promo-video/export/complete-builds/40740a59-b6a0-4b02-a44b-f47d4f10d03c/video.mp4` (76 MB, 40s, 1080×1920, -13.87 LUFS)
 
 **YouTube Shorts title**
 Why This Cabin Has No Side Walls
