@@ -11,6 +11,13 @@ Add this line to every description. The animations simplify real building work:
 
 **Video:** Glass pool, variant 1 (`Why This Glass Pool Never Leaks`)
 
+**Video file path**
+- New render in this studio: `promo-video/export/complete-builds/<job-id>/video.mp4` (or click **Video** in the UI to download)
+- Already rendered in original app:
+  - `/Users/mengkhy/DEVELOPER PROJECT/Khmer app/promo-video/export/glass-pool-curiosity-40s.mp4`
+  - `/Users/mengkhy/DEVELOPER PROJECT/Khmer app/promo-video/export/complete-builds/1409aebb-f39e-4589-ab83-bcae801c5950/video.mp4` (*What Keeps Water Inside a Pool?*)
+  - `/Users/mengkhy/DEVELOPER PROJECT/Khmer app/promo-video/export/complete-builds/2e427bfa-06b9-4ae8-988c-dbbe72dc1007/video.mp4` (*Why This Pool Holds Water*)
+
 **YouTube Shorts title**
 Why This Glass Pool Never Leaks
 
@@ -33,6 +40,9 @@ Add water. It vanishes.
 ## 2. A-frame cabin
 
 **Video:** A-frame cabin, variant 1 (`Why This Cabin Has No Side Walls`)
+
+**Video file path**
+- New render in this studio: `promo-video/export/complete-builds/<job-id>/video.mp4` (select **A-frame cabin** → **Create video**, then click **Video** to download; not rendered yet)
 
 **YouTube Shorts title**
 Why This Cabin Has No Side Walls
