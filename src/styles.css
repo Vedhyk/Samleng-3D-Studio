@@ -1,6 +1,0 @@
-@layer studio, overrides;
-@import './styles/00-fonts.css' layer(studio);
-@import './theme/tokens.css' layer(studio);
-@import './styles/01-tokens.css' layer(studio);
-@import './theme/workstation.tokens.css' layer(studio);
-@import './styles/02-base.css' layer(studio);
