@@ -63,14 +63,92 @@ Wait, where are the side walls?
 
 ---
 
+## 3. Rice cooker
+
+**Video:** Rice Cooker V4 (54 seconds)
+
+**Video file path**
+- `/Users/mengkhy/DEVELOPER PROJECT/Khmer app/promo-video/export/rice-cooker-v4-54s.mp4`
+
+**YouTube Shorts title**
+What Makes a Rice Cooker Click By Itself?
+
+**Description (all platforms)**
+Push the lever down and take your hand away. What holds it there?
+A permanent magnet under the pot grips a heat-sensitive disc—until all the water boils away and the temperature spikes past its magnetic limit.
+Animated illustration. Simplified, not engineering specifications.
+
+**Pinned comment**
+Did you know a rice cooker uses a magnet instead of a timer? What appliance should we cut open next?
+
+**Hashtags**
+#shorts #3danimation #howitworks #engineering #blender3d #ricecooker
+
+**On-screen hook (first 2 seconds)**
+What makes a rice cooker click all by itself?
+
+---
+
+## 4. Home solar
+
+**Video:** Home Solar V3 (48 seconds)
+
+**Video file path**
+- `/Users/mengkhy/DEVELOPER PROJECT/Khmer app/promo-video/export/home-solar-v3-48s.mp4`
+
+**YouTube Shorts title**
+How Solar Panels Power Your Whole House
+
+**Description (all platforms)**
+Plug solar panels straight into your outlets and you fry your TV.
+Watch how a real home setup works: tilted aluminum rails, a DC-to-AC inverter, a home battery wall for night, and a smart meter that sends extra power back to the grid.
+Animated illustration. Simplified, not electrical or building instructions.
+
+**Pinned comment**
+Would you add a battery wall or just feed extra power back to the grid?
+
+**Hashtags**
+#shorts #3danimation #solar #howitworks #engineering #blender3d
+
+**On-screen hook (first 2 seconds)**
+What happens if you slap solar panels on your roof?
+
+---
+
+## 5. Hidden underground bunker
+
+**Video:** Hidden Underground Bunker (55 seconds)
+
+**Video file path**
+- `/Users/mengkhy/DEVELOPER PROJECT/Khmer app/promo-video/export/hidden-bunker-55s.mp4`
+
+**YouTube Shorts title**
+Why Underground Bunkers Flood (And How They Fix It)
+
+**Description (all platforms)**
+Bury a concrete box in your yard and it floods—then tons of soil snap the roof.
+See every layer that keeps it dry and breathing: gravel, waterproof membrane, steel I-beams, rebar, HEPA intake and exhaust vents, cedar interior, and live grass camo.
+Animated illustration. Simplified, not building instructions.
+
+**Pinned comment**
+Which layer surprised you the most—the membrane, the steel I-beams, or the hidden vents?
+
+**Hashtags**
+#shorts #3danimation #bunker #construction #howitworks #blender3d
+
+**On-screen hook (first 2 seconds)**
+Bury a concrete box in your yard—and it floods.
+
+---
+
 ## Alternate titles (use when you repost a new variant)
 
 Glass pool
 - How Bare Dirt Becomes a Glass Pool
 - The Secret Inside a Glass Pool
 
-Rice cooker (from the old studio)
-- How does a rice cooker know the rice is done? It has no timer and no computer.
+Rice cooker
+- How Does a Rice Cooker Know the Rice Is Done? (No Timer, No Computer)
 
 ---
 
