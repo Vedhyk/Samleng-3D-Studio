@@ -5,6 +5,8 @@ description: Choose topics, build and review Blender engineering shorts with ada
 
 # Samleng 3D Shorts
 
+> **START HERE:** For any new viral 3D video request, read [Start Here](references/START_HERE.md) first and follow steps 1–6 in order.
+
 ## Adaptive production
 
 For every requested video or revision, start [per-video tracking and adaptive effort](references/ADAPTIVE.md) before planning. Act as coordinator and delegate scoped stages through `video_run.py` automatically unless the user restricts delegation or effort. Follow the selected production profile and complete its review gates. Close the run and link the report with the video. Skip tracking for advice, pitches alone and skill maintenance.
