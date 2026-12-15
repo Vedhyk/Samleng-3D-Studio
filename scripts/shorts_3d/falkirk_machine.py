@@ -1,7 +1,8 @@
 """Sculpted double crescents, through bearings, geared section and troughs."""
 from math import sin, cos, tau, pi
-from lake_art import Batch, group, solid
-from falkirk_art import R, H, OFFSET, END, arc, curve, plate, line
+from engine.mesh import Batch, group, solid
+from falkirk_art import R, H, OFFSET, END
+from engine.mesh import arc, curve, plate, line
 from falkirk_boat import launch
 
 

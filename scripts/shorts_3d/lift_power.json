@@ -1,0 +1,85 @@
+{
+  "creative_brief": {
+    "topic_selection": [
+      {"topic":"Ship lock","silent_hook":"A freighter climbs a concrete stair.","expectation":"A crane must lift the hull.","benefit":"The crew can cross a ridge.","proof":"Watch two waterlines meet at a gate.","decision":"The long approach reads poorly in portrait."},
+      {"topic":"Railway switch","silent_hook":"A train forks onto a different track.","expectation":"The wheels must steer.","benefit":"Passengers can reach a different platform.","proof":"Track one flange past a moving point.","decision":"A phone crop loses the destination during the close-up."},
+      {"topic":"Elevator","silent_hook":"An empty turquoise cab rises beside a falling red stack.","expectation":"Going up should cost electricity.","benefit":"The hotel can use recovered power.","proof":"Change the load and reverse the wheel while power still travels out.","decision":"Selected for two opposite journeys with one visible result in a tall frame."}
+    ],
+    "trend_signal":{"query":"how elevators work","source":"youtube_suggest","competitor_gap":"Supplied YouTube check found t1KIVa6ULrw and R9oe2zWwPHs covering linked travel. Follow the energy through a reversal instead."},
+    "sources":["https://www.otis.com/documents/d/otis-2/gen2_switch_en#page=4","https://www.otis.com/en/company/about-us/history"],
+    "concepts":[
+      {"title":"Hotel baggage test","accuracy":5,"clarity":5,"motion":5,"reason":"One brass trolley changes the heavier side. The wheel reverses while mint pulses keep heading toward the rooms."},
+      {"title":"Twin shafts racing","accuracy":5,"clarity":3,"motion":5,"reason":"Simultaneous comparison preserves time but halves the width of the cabins."},
+      {"title":"A balance beside the motor","accuracy":4,"clarity":4,"motion":3,"reason":"A tabletop scale isolates the mass difference but separates it from the real trip and the destination."}
+    ],
+    "selected_concept":0,
+    "selection_reason":"A single cutaway leaves room for a recognizable empty interior. A stationary loading beat lets viewers predict which side will descend next.",
+    "curiosity":"How can an empty elevator generate electricity on the way up?",
+    "visual_hook":"The lit, unoccupied car climbs past floor markers with a bright up chevron.",
+    "hidden_mechanism":"The heavier side descending can backdrive the traction motor. Its opposing torque controls speed and a regenerative drive can return electrical energy to building circuits.",
+    "visual_proof":"At F247 the coral stack falls past the rising empty cabin. At F765 the loaded cabin drops instead. Compare the marked wheel at F330 and F851, then trace the same outward pulses to the hotel windows at F1003.",
+    "creative_differentiation":"Make an Art Deco hotel into a vertical demonstration. A brass luggage cart reverses which side supplies energy without changing the direction of the illustrated electrical output.",
+    "payoff":"On both trips the heavier side loses height. Some of that energy can run hotel lights.",
+    "weakest_shot":"Keep the power path unmistakable during reversal. Show its connection to the motor in both close shots, stop the flow while loading and light rooms in sequence along the riser."
+  },
+  "fps":30,"frames":1080,
+  "shots":[
+    {"shot":"empty","first":1,"last":120,"picture":"Start inside the rising turquoise frame and pull out until the opposite red stack enters.","audio":"Put the question over the ascent."},
+    {"shot":"pass","first":121,"last":270,"picture":"Watch the two sides pass in a steady section. The red ingots descend.","audio":"Identify which side weighs more. Guide shoe ticks past the joint."},
+    {"shot":"sheave","first":271,"last":390,"picture":"See the gold spoke turn clockwise, the ropes run over its rim and the power pulses leave the motor.","audio":"Explain the braking torque. Relay clicks."},
+    {"shot":"feed","first":391,"last":510,"picture":"Open up to the top suites and follow the schematic feed to the windows as the car reaches the landing.","audio":"Name the drive and its destination. Lift settles."},
+    {"shot":"load","first":511,"last":645,"picture":"Look diagonally across the sill as a brass luggage trolley rolls aboard and comes to rest.","audio":"Two wheel contacts and a latch. Invite a prediction."},
+    {"shot":"drop","first":646,"last":795,"picture":"Cut back to both guides. The loaded cab now pulls the red plates upward.","audio":"Answer with the new heavier side."},
+    {"shot":"reverse","first":796,"last":900,"picture":"Revisit the marked spoke turning counterclockwise. Follow the pulses leaving on the same wire.","audio":"Call attention to the reversal."},
+    {"shot":"hotel","first":901,"last":1080,"picture":"Pull back to show both masses, the roof drive and the illuminated hotel in one portrait.","audio":"Land the common cause and let the stop sound through."}
+  ],
+  "cards":[
+    {"id":1,"first":2,"last":59,"shot":"empty","text":"How can an empty elevator"},
+    {"id":2,"first":60,"last":120,"shot":"empty","text":"generate electricity going up?"},
+    {"id":3,"first":124,"last":171,"shot":"pass","text":"Watch the red counterweight."},
+    {"id":4,"first":172,"last":221,"shot":"pass","text":"It outweighs the empty car,"},
+    {"id":5,"first":222,"last":268,"shot":"pass","text":"so gravity pulls it down."},
+    {"id":6,"first":272,"last":324,"shot":"sheave","text":"The ropes spin the motor."},
+    {"id":7,"first":325,"last":390,"shot":"sheave","text":"It resists the pull, generating power."},
+    {"id":8,"first":393,"last":451,"shot":"feed","text":"A regenerative drive can send"},
+    {"id":9,"first":452,"last":506,"shot":"feed","text":"that power back to the hotel."},
+    {"id":10,"first":516,"last":577,"shot":"load","text":"Now add six heavy trunks."},
+    {"id":11,"first":583,"last":630,"shot":"load","text":"Which side drops now?"},
+    {"id":12,"first":650,"last":705,"shot":"drop","text":"The car. It’s heavier."},
+    {"id":13,"first":706,"last":793,"shot":"drop","text":"See how it lifts the counterweight?"},
+    {"id":14,"first":799,"last":844,"shot":"reverse","text":"The motor spins backwards,"},
+    {"id":15,"first":845,"last":899,"shot":"reverse","text":"but power still flows out."},
+    {"id":16,"first":903,"last":947,"shot":"hotel","text":"Why? On both trips,"},
+    {"id":17,"first":948,"last":1004,"shot":"hotel","text":"the heavier side goes down."},
+    {"id":18,"first":1005,"last":1071,"shot":"hotel","text":"That can help light the rooms."}
+  ],
+  "takes":[[1,2],[3],[4,5],[6,7],[8,9],[10],[11],[12,13],[14,15],[16,17],[18]],
+  "holds":[],
+  "events":{
+    "start":1,"section":121,"pass":247,"sheave":271,"relay":366,"feed":391,"firstBank":397,"dock":504,
+    "load":511,"roll":535,"frontWheel":570,"threshold":599,"park":629,"drop":646,"release":651,
+    "return":765,"reverse":796,"hotel":901,"secondBank":912,"lowerBank":1003,"stop":1072,"end":1080
+  },
+  "production":{
+    "slug":"lift-power","subject":"Regenerative hotel elevator","builder":"build_lift_power.py","render_contract":"events-v1",
+    "deps":["lift_power_hotel.py","lift_power_machine.py","lift_power_action.py"],
+    "audio_deps":["local_narration.py"],"assets":[],"music":false,
+    "question":"How can an empty elevator generate electricity going up?",
+    "payoff":"The descending heavier side supplies energy on either trip. The motor can generate while controlling the speed.",
+    "physics":"One continuous idealized 1:1 rope path per groove, constant length, opposite signed travel and zero slip at the pitch radius. A stopped car receives the trolley before the second trip.",
+    "environment_theme":"Twilight Art Deco luggage hotel in a jewel-toned city",
+    "environment":"A stepped hotel crown caps the open shaft. Lit windows and potted palms flank the rails.",
+    "camera":"Track up from the lobby, hold on the passing masses, cut to the axle, follow the luggage in and repeat the axle angle before the tower reveal.",
+    "materials":"Turquoise enamel, coral iron plates, champagne trim, midnight tile, leather trunks and warm luminous windows.",
+    "cover":"POWER GOING UP?","cover_frame":210,"caption_y":235,"cover_y":235,
+    "title":"How Can an Empty Elevator Generate Electricity Going Up?",
+    "description":"A regenerative elevator can return energy to a building when gravity drives the heavier side down. A schematic hotel cutaway compares an empty upward trip and a heavily loaded descent. The illuminated path and windows illustrate power flow.",
+    "sources":["https://www.otis.com/documents/d/otis-2/gen2_switch_en#page=4","https://www.otis.com/en/company/about-us/history"],
+    "source_notes":"Otis Gen2 Switch page 4 explains both gravity-driven trips and generator action. That product charges accumulators. Otis history, 2005 ReGen entry, documents building-grid return. This generic hotel uses illustrative 1:1 ropes, enlarged sheave, assumed loads, omitted doors and schematic light timing. Six trunks are props, not a real threshold.",
+    "order":[["start","section","pass","sheave","relay","feed","firstBank","dock","load","roll","frontWheel","threshold","park","drop","release","return","reverse","hotel","secondBank","lowerBank","stop","end"]],
+    "checks":["pass","relay","threshold","return","lowerBank"],
+    "impacts":[["pass","metal",-28],["relay","click",-26],["firstBank","click-soft",-29],["dock","thump",-25],["frontWheel","wood",-25],["threshold","wood",-23],["park","click",-26],["release","metal",-28],["return","metal",-27],["secondBank","click-soft",-28],["lowerBank","click",-25],["stop","thump",-24]],
+    "notes":[[280,385,503,431,"POWER FLOW  /  SCHEMATIC","AAFF82"],[803,895,503,431,"POWER FLOW  /  SCHEMATIC","AAFF82"]],
+    "stills":[12,110,163,265,338,435,497,540,615,675,780,858,944,1026,1072]
+  }
+}

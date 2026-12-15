@@ -1,0 +1,10 @@
+{
+  "frames": 90,
+  "selected": "A",
+  "reason": "The warm cabin introduces a familiar human-scale space. The opposing motion remains legible on a phone while the camera pulls back.",
+  "observations": {
+    "A": {"frame": 43, "line": "You go up. What goes down?", "observation": "The red stack and walnut-lined cab pass side by side. The white arrow stays clear of the cab trim."},
+    "B": {"frame": 68, "line": "Going up can make electricity.", "observation": "The red rim marker sits on the left and the green path descends to a glowing upper suite. The fixed fins are busier than the old flat backing."},
+    "C": {"frame": 43, "line": "Follow this elevator cable.", "observation": "The rim is leaving the top edge while the stack is barely entering below. The silver line remains visible against the dark shaft but the center is sparse."}
+  }
+}

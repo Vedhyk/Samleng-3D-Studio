@@ -1,5 +1,7 @@
 # Product explainer component library
 
+Use the shared Blender modules in [Blender pipeline maintenance](../../../../scripts/shorts_3d/BLENDER_PIPELINE.md) for new scenes. Import geometry from `engine.mesh`, finishes from `engine.materials`, outdoor lighting from `engine.daylight` and framing from `engine.camera`. Keep episode-specific data in the scene modules.
+
 Code lives under `scripts/shorts_3d/`. Use run_product.py for new subjects. The gear and rice studies share the production pipeline. V4 is a Python and Blender workflow. The existing pool/cabin UI remains separate.
 
 | Component | Entry point | Contract |

@@ -1,0 +1,7 @@
+[
+  {"id":"everyday","label":"Everyday curiosity","question":"What happens out of sight when I use this?","direction":"Start with a familiar action. Follow one object into the hidden system.","triggers":["hidden_world","everyday_mystery","causal_chain"]},
+  {"id":"what_if","label":"What-if experiment","question":"What would happen if I changed one thing?","direction":"Let the viewer predict a result. Change one variable and compare the outcomes.","triggers":["prediction","reversal","impossible_reality"]},
+  {"id":"mechanism","label":"Hidden mechanisms","question":"Which part actually makes it work?","direction":"Track a moving part through a cutaway. Show contact and its effect in the same shot.","triggers":["causal_chain","hidden_world","reversal"]},
+  {"id":"transformation","label":"Satisfying transformations","question":"How does the starting material become the finished result?","direction":"Preview the result, then show the decisive change and a matched before-and-after view.","triggers":["transformation","prediction","causal_chain"]},
+  {"id":"extraordinary","label":"Extraordinary places","question":"How can something this surprising exist?","direction":"Establish scale with a familiar object. Pull back to reveal the surprising structure.","triggers":["scale","impossible_reality","hidden_world"]}
+]

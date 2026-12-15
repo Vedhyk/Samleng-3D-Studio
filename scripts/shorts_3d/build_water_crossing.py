@@ -5,7 +5,8 @@ import json
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from lake_detail import geology,harbor,lamps
-from lake_art import setup_light,solid,group
+from engine.daylight import setup_light
+from engine.mesh import solid, group
 from lake_site import surroundings,crossing,road,alternatives
 from lake_traffic import car,yacht
 from lake_shots import pose

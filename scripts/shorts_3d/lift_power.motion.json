@@ -1,0 +1,7 @@
+{
+  "pass":{"object":"Coral ingot","axis":"y","window":[-90,0],"min_px":220},
+  "relay":{"object":"Outbound spark","axis":"x","window":[-14,0],"min_px":150},
+  "threshold":{"object":"Trunk band","axis":"-y","window":[-41,0],"min_px":45},
+  "return":{"object":"Cab sill","axis":"y","window":[-95,0],"min_px":190},
+  "lowerBank":{"object":"Cab sill","axis":"y","window":[-74,0],"min_px":100}
+}

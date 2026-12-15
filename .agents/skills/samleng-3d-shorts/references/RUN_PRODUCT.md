@@ -2,6 +2,8 @@
 
 Work from the repository root. For new subjects use a unique slug and files under `scripts/shorts_3d/`. Inspect `gear_demo.json` and `build_gear_demo.py` for a short independent mechanism. Inspect `rice_v4.json`, `rice_components.py` and `build_rice_cooker_v4.py` for a larger example. Never overwrite the reference episodes.
 
+For new episodes follow [Speech-first planning](SPEECH_FIRST.md) before draft. Review the generated motion windows and the preview pacing report.
+
 ## Fast iteration
 
 From the project root, set `PY=.venv/bin/python`, `S=scripts/shorts_3d` and `PLAN` to the episode JSON.
@@ -42,3 +44,5 @@ Keep the same voice and rate environment across preview, review and final. Open 
 ```
 
 `--pictures-only` is a diagnostic. It does not release a movie. Final encoding needs an up-to-date review. If the preview or inputs changed, review again. Resolve any failed production gate before final export. Check the critic verdict and that preview, review, audit and motion proof are present. The review is stored locally with the preview. Check the final MP4, SRT, frames.csv, audio meter, contact sheets and cover in `promo-video/export/`. Retention remains unmeasured until comparable audience analytics exist.
+
+For [Phase 1–7 Blender scenes](../../../../scripts/shorts_3d/BLENDER_PIPELINE.md#phase-17-integration), the runner checks race visibility and verifies the applicable stereo, acting, dialogue and mouth motion evidence before export. Inspect `audit.json` under `sceneChecks`. Still listen for masking and look for awkward expressions or mouth timing during preview review. The automatic checks cannot judge performance or pronunciation.

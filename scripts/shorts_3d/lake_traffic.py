@@ -1,6 +1,6 @@
 """Small cruiser and road traffic in metres."""
 from math import pi,sin,cos,tau
-from lake_art import Batch,solid,group
+from engine.mesh import Batch, solid, group
 
 
 def car(paint):

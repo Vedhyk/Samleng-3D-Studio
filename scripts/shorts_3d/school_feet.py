@@ -1,6 +1,6 @@
 """Paired translating shoes under a continuous set of bearing rails."""
 from math import sin,cos,radians,pi
-from lake_art import Batch,group,solid
+from engine.mesh import Batch, group, solid
 
 R=61.7/radians(20.97)
 STEP=61.7/64

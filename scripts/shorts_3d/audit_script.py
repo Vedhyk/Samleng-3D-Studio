@@ -58,9 +58,9 @@ def audit_beats(name, beats):
 
 
 def load_all_scripts():
-    import run_rice_cooker_v3 as rc3
-    import run_bunker_v2 as bv2
-    import run_igloo_v3 as iv3
+    from legacy import run_rice_cooker_v3 as rc3
+    from legacy import run_bunker_v2 as bv2
+    from legacy import run_igloo_v3 as iv3
     pool = json.loads(subprocess.check_output(
         ['node', '-e', 'import("./core/video/buildEpisodes.js").then(m=>console.log(JSON.stringify(m.buildEpisode("pool",0,0))))'],
         cwd=ROOT,
@@ -184,6 +184,11 @@ def audit_v5_plan(data):
     if not (120 <= wpm <= 185):
         warnings.append(f'WPM {wpm:.1f} outside 120..185')
 
+    from story_pacing import story_issues
+    if 'story_version' in data:
+        issues.extend(story_issues(data))
+    elif 'production' in data:
+        warnings.extend(story_issues(data))
     brief = data.get('creative_brief')
     if isinstance(brief, dict):
         from trend_research import validate_research_evidence

@@ -2,7 +2,8 @@
 from math import cos, sin, tau
 import bpy
 from mathutils import Vector
-from lake_art import Batch, M, group, material, solid
+from engine.mesh import Batch, group, solid
+from engine.materials import M, material
 from product_settings import configure_fast_eevee
 
 

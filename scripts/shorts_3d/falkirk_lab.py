@@ -1,7 +1,8 @@
 """Schematic overflow section and two identical tanks on an equal-arm balance."""
 from math import pi, sin, cos, tau, sqrt
-from lake_art import Batch, group, solid
-from falkirk_art import arc, ease, progress, plate
+from engine.mesh import Batch, group, solid
+from engine.mesh import arc, plate
+from engine.camera import ease, progress
 from falkirk_boat import launch, DRAFT, displacement
 
 BENCH = (220,0,25)

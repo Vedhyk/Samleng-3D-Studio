@@ -1,7 +1,7 @@
 """A compressed landscape, moving design section and illustrative alternative."""
 import random
 from math import pi,cos,sin,tau
-from lake_art import Batch,solid,group
+from engine.mesh import Batch, solid, group
 
 
 def depression(x):

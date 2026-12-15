@@ -32,8 +32,10 @@ def decode(file,af='anull'):
                          '-ar',str(RATE),'-ac','1','-f','f32le','-']),dtype='<f4').copy()
 
 def save(file,x):
+    if x.ndim not in (1,2) or (x.ndim==2 and x.shape[1]!=2):
+        raise ValueError('Expected mono samples or stereo sample pairs')
     with wave.open(str(file),'wb') as f:
-        f.setparams((1,2,RATE,0,'NONE','not compressed'))
+        f.setparams((x.ndim,2,RATE,0,'NONE','not compressed'))
         f.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes())
 
 def db(x):
@@ -42,15 +44,15 @@ def db(x):
 def level(x,target):
     return x*10**((target-db(x))/20)
 
-def _edge_cache(text):
+def _edge_cache(text,voice=None,rate=None):
     cache=ROOT/Path('tmp/complete-builds/edge-neural-v1')
     cache.mkdir(parents=True,exist_ok=True)
-    key=hashlib.sha256(f'{EDGE_VOICE}|{EDGE_RATE}|{text}'.encode()).hexdigest()
+    key=hashlib.sha256(f'{voice or EDGE_VOICE}|{rate or EDGE_RATE}|{text}'.encode()).hexdigest()
     return cache/(key+'.mp3'),cache/(key+'.json')
 
-async def _fetch_edge(text,mp3_path,wb_path):
+async def _fetch_edge(text,mp3_path,wb_path,voice,rate):
     import edge_tts
-    comm=edge_tts.Communicate(text,EDGE_VOICE,rate=EDGE_RATE,boundary='WordBoundary')
+    comm=edge_tts.Communicate(text,voice,rate=rate,boundary='WordBoundary')
     chunks,words=[],[]
     async for ch in comm.stream():
         if ch['type']=='audio':
@@ -68,14 +70,15 @@ def prefetch_neural(beats):
     missing=[]
     for line in beats:
         text=' '.join(line['cards'])
-        mp3,wb=_edge_cache(text)
+        voice,rate=line.get('voice',EDGE_VOICE),line.get('rate',EDGE_RATE)
+        mp3,wb=_edge_cache(text,voice,rate)
         if not (mp3.is_file() and mp3.stat().st_size>1024 and wb.is_file()):
-            missing.append((text,mp3,wb))
+            missing.append((text,mp3,wb,voice,rate))
     if not missing:
         return True
     try:
         async def run_all():
-            await asyncio.gather(*(_fetch_edge(t,m,w) for t,m,w in missing))
+            await asyncio.gather(*(_fetch_edge(*job) for job in dict.fromkeys(missing)))
         asyncio.run(run_all())
         return True
     except Exception as exc:
@@ -88,6 +91,12 @@ def _pace_speech(raw,line,folder,words=None):
         raise ValueError('No speech rendered for '+line['stage'])
     trim_start=max(0,int(active[0])-550)
     audio=raw[trim_start:int(active[-1])+1300]
+    if words and line.get('speaker'):
+        from dialogue import tighten
+        shift = trim_start/RATE
+        words = [dict(w,start=max(0,w['start']-shift),end=max(0,w['end']-shift)) for w in words]
+        audio,words = tighten(audio,words,RATE)
+        trim_start = 0
     room=int(max(.5,line['end']-line['start']-BREATH_SEC)*RATE)
     tempo=max(1.,len(audio)/room)
     if tempo>1.:
@@ -104,12 +113,13 @@ def _pace_speech(raw,line,folder,words=None):
 def say(line,folder,index,use_neural=True):
     text=' '.join(line['cards'])
     if use_neural:
-        mp3,wb=_edge_cache(text)
+        voice,rate=line.get('voice',EDGE_VOICE),line.get('rate',EDGE_RATE)
+        mp3,wb=_edge_cache(text,voice,rate)
         if mp3.is_file() and mp3.stat().st_size>1024 and wb.is_file():
             raw=decode(mp3,'highpass=f=68')
             words=json.loads(wb.read_text())
             audio,tempo,words=_pace_speech(raw,line,folder,words)
-            return audio,tempo,words,EDGE_VOICE
+            return audio,tempo,words,voice
     file=folder/f'phrase-{index}.aiff'
     say_text=' [[slnc 45]] '.join(line['cards'])
     cache=ROOT/Path('tmp/complete-builds/daniel-164')

@@ -115,7 +115,6 @@
   "builder": "build_walking_school.py",
   "render_contract": "events-v1",
   "deps": [
-    "lake_art.py",
     "lake_traffic.py",
     "school_city.py",
     "school_feet.py",

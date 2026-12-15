@@ -46,5 +46,61 @@
     "root_cause": "Missing dependency or media fingerprint check.",
     "guard": "shot_render.fingerprint() + run_product.version() invalidates cache on plan/dep/media edits",
     "regression_test": "test_next_episode.py::NextEpisodeTests.test_edit_requires_new_preview"
+  },
+  {
+    "id": "story_slot_compression",
+    "category": "timing",
+    "symptom": "Reference slots can clip speech, leave long gaps or omit the animated ending.",
+    "root_cause": "Fixed visual timestamps governed narration and the reveal could stand in for an outro.",
+    "guard": "Preserve speech, schedule visual cuts separately, require protected beats and inspect measured gaps and closing motion.",
+    "regression_test": "test_story_pacing.py::StoryTests::test_preserve_grouped_speech_and_cues"
+  },
+  {
+    "id": "volt_square_ropes",
+    "category": "geometry",
+    "symptom": "Rectangular cable section in the original hotel close-up.",
+    "root_cause": "The straight cable legs used boxes and a rectangular arc section.",
+    "guard": "Use round legs and matching crown rings in the optional realism rig.",
+    "regression_test": "check_volt_realism.py"
+  },
+  {
+    "id": "answer_before_finish",
+    "category": "caption_timing",
+    "symptom": "Race narration revealed the winner 21 frames before the timing lamp.",
+    "root_cause": "An in-shot motion cue was allowed to follow its spoken answer.",
+    "guard": "Declare reveal_after for the answer card and check again after speech alignment.",
+    "regression_test": "test_rolling.py::RollingTests.test_answer_must_follow_visible_finish"
+  },
+  {
+    "id": "rolling_preroll",
+    "category": "sound_sync",
+    "symptom": "Roll starts one frame before the next moving shot.",
+    "root_cause": "Linear interpolation reached into a held frame.",
+    "guard": "Gate held frames and ramp the first moving samples.",
+    "regression_test": "test_soundscape.py::SoundscapeTests.test_stagger_and_freeze"
+  },
+  {
+    "id": "masked_gesture",
+    "category": "sound_sync",
+    "symptom": "A mitten bump was masked by the next word of the outro.",
+    "root_cause": "The cue was positioned by shot fraction without checking word boundaries.",
+    "guard": "Check the contact frame against both neighbouring speech boundaries and the mitten motion probe.",
+    "regression_test": "test_acting.py::ActingTests.test_mitten_sound_needs_a_speech_gap"
+  },
+  {
+    "id": "dialogue_dead_air",
+    "category": "sound_sync",
+    "symptom": "TTS left repeated 0.82 second gaps inside short exchanges.",
+    "root_cause": "Sentence punctuation produced long pauses inside a grouped take.",
+    "guard": "Shorten only verified silence between word margins and shift later boundaries before planning.",
+    "regression_test": "test_dialogue.py::DialogueTests.test_silence_only"
+  },
+  {
+    "id": "cover_blink",
+    "category": "framing",
+    "symptom": "Kai had closed eyes in the draft cover at frame 223.",
+    "root_cause": "The fractional anchor was inside an acting blink.",
+    "guard": "Check both eye poses on the planned two-shot cover and inspect the encoded thumbnail.",
+    "regression_test": "test_dialogue.py::DialogueTests.test_cover_and_contract"
   }
 ]

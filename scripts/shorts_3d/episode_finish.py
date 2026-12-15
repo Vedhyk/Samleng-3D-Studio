@@ -70,14 +70,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     for c in data['cards']:
         a, b, text = c['first'], c['last'], c['text']
-        srt.append(f"{c['id']}\n{bs.srt_stamp(a - 1)} --> {bs.srt_stamp(b)}\n{text}\n")
+        label = c['speaker'] + ': ' if 'speaker' in c else ''
+        color = r'{\c&H' + data['cast'][c['speaker']]['color'] + '&}' if label else ''
+        srt.append(f"{c['id']}\n{bs.srt_stamp(a - 1)} --> {bs.srt_stamp(b)}\n{label}{text}\n")
         if caption_mode == 'word_highlight':
             slices = bs._split_word_slices(a, b, text.replace('\n', ' '), card_words.get(int(c['id'])))
             for sa, sb, tokens, active_idx in slices:
-                put(sa, sb, 'Speech', _format_highlight_line(tokens, active_idx, highlight_color))
+                put(sa, sb, 'Speech', color + _format_highlight_line(tokens, active_idx, highlight_color))
         else:
             wrapped = wrap_caption_line(text)
-            put(a, b, 'Speech', wrapped.replace('\n', r'\N'))
+            put(a, b, 'Speech', color + wrapped.replace('\n', r'\N'))
 
     def note(a, b, x, y, label, color='FFFFFF'):
         put(a, b, 'Note', fr'{{\pos({x},{y})\c&H{color}&\fad(65,80)}}{label}')
@@ -114,13 +116,21 @@ def prepare(plan,out):
     validate_edit(data)
     bs.EDGE_VOICE=os.getenv('SAMLENG_3D_VOICE','en-US-BrianNeural')
     bs.EDGE_RATE=os.getenv('SAMLENG_3D_RATE','+4%')
+    if 'planned_voice' in data and data['planned_voice'] != dict(voice=bs.EDGE_VOICE, rate=bs.EDGE_RATE):
+        raise ValueError('Voice or rate changed. Recompile with --plan-speech before rendering.')
     voice=audio.speech(data,out,data['takes'])
     validate_edit(data)
-    fx=audio.effects(data['events'],len(voice),data['production'],reveal_path=out/'reveal.json')
+    from story_pacing import check_speech
+    check_speech(data, out)
+    fx=audio.effects(data['events'],len(voice),data['production'],reveal_path=out/'reveal.json',voice=voice)
+    if fx.ndim==2:
+        bs.save(out/'effects.wav',fx)
     bgm=audio.bgm_bed(voice,len(voice),data['production'])
     master=audio.master(voice,fx,out,bgm=bgm)
     data['status']='Conformed to speech boundaries'
-    data.update(voice=bs.EDGE_VOICE,rate=bs.EDGE_RATE,music=bgm is not None)
+    cast=data.get('cast',{})
+    data.update(voice={k:v['voice'] for k,v in cast.items()} or bs.EDGE_VOICE,
+                rate={k:v['rate'] for k,v in cast.items()} or bs.EDGE_RATE,music=bgm is not None)
     (out/'timings.json').write_text(json.dumps(data,indent=2))
     captions(data,out)
     return data,master,dict(voiceRms=bs.db(voice),fxRms=bs.db(fx),music=bgm is not None)
@@ -146,9 +156,19 @@ def finish(slug,plan,frames,preview,prepared=None,motion_proof=None):
                     '-crf','20' if preview else '16','-c:a','aac','-b:a','192k','-movflags','+faststart',
                     str(candidate)],cwd=out,check=True)
     result=inspect(candidate,data['frames'],fps=fps)
+    if profile.get('ambience')=='summit':
+        channels = int(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
+            '-show_entries','stream=channels','-of','csv=p=0',str(candidate)]))
+        if channels!=2:
+            raise ValueError('Stereo mix lost during encoding')
+        result['channels'] = channels
     from product_audit import decode_check
     result['events']=decode_check(candidate,data,out/'frames.csv',motion_proof=motion_proof)
-    result.update(master=master,voice=bs.EDGE_VOICE,rate=bs.EDGE_RATE,**levels,peakCPS=max(c['cps'] for c in data['cards']),
+    from blender_checks import encoded
+    checks=encoded(plan,candidate,data,motion_proof,result,out)
+    if checks:
+        result['sceneChecks']=checks
+    result.update(master=master,voice=data['voice'],rate=data['rate'],**levels,peakCPS=max(c['cps'] for c in data['cards']),
                   renderSignature=frames.name)
     kit=target/(slug+('-preview' if preview else '')+'-kit')
     kit.mkdir(exist_ok=True)
@@ -167,7 +187,12 @@ def finish(slug,plan,frames,preview,prepared=None,motion_proof=None):
     (out/'audit.json').write_text(json.dumps(result,indent=2))
     for file in ['captions.srt','captions.ass','timings.json','audit.json','frames.csv','speech.json']:
         shutil.copyfile(out/file,kit/file)
+    if 'audience' in data:
+        from audience_plan import review_notes
+        (kit/'audience.md').write_text(review_notes(data['audience']))
     (kit/'post_copy.md').write_text('# '+profile['title']+'\n\n'+profile['description']+'\n')
+    for key,report in checks.items():
+        (kit/f'{key}.json').write_text(json.dumps(report,indent=2))
     candidate.replace(target/(name+'.mp4'))
     build_review_dashboard(kit,f'../{name}.mp4')
     print(json.dumps(result,indent=2))

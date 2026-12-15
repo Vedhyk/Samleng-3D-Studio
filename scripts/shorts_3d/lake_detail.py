@@ -1,5 +1,5 @@
 """Illustrative earth section, secondary navigation route and tunnel detailing."""
-from lake_art import Batch,group,solid
+from engine.mesh import Batch, group, solid
 import random
 
 

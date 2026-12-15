@@ -3,7 +3,8 @@ from math import sin, cos, pi, radians
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
-from falkirk_art import H, R, OFFSET, ease, progress, lens
+from falkirk_art import H, R, OFFSET
+from engine.camera import ease, progress, lens
 from falkirk_lab import BENCH, SCALE, pose_lab
 from falkirk_boat import DRAFT, STATIONS
 

@@ -36,6 +36,8 @@ def picture_plan(data):
     contract=data['production'].get('render_contract')
     if contract is None:
         return data
+    if contract=='dialogue-v1':
+        return {k:data[k] for k in ('fps','frames','events','holds','lip_sync')}
     if contract!='events-v1':
         raise ValueError(f'Unknown render contract {contract}')
     return {field:data[field] for field in ('fps','frames','events','holds')}

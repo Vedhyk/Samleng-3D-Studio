@@ -1,6 +1,6 @@
 """Three independent reels: symbol drums, blued-steel star wheels, and perforated payout discs."""
 from math import cos, pi, sin, tau
-from lake_art import Batch, group
+from engine.mesh import Batch, group
 
 STOPS = 10
 STEP_ANGLE = tau / STOPS

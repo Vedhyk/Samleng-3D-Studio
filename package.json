@@ -11,6 +11,7 @@
     "tts:start": "bin/edge-tts-sidecar -addr 127.0.0.1:18766",
     "setup:py": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
     "doctor": "node scripts/doctor.mjs",
+    "blender:check": ".venv/bin/python scripts/shorts_3d/check_pipeline.py",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

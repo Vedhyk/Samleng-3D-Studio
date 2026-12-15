@@ -5,7 +5,7 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lake_art import group
+from engine.mesh import group
 from slot_studio import setup_studio
 from slot_cabinet import build_cabinet
 from slot_reels import build_reels

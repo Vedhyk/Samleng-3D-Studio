@@ -4,6 +4,8 @@ Independent Blender 3D explainer-shorts studio, split out of Samleng AI Studio. 
 
 ## Quick start
 
+For Blender work, see the [Phase 1–7 pipeline guide](scripts/shorts_3d/BLENDER_PIPELINE.md). Run `npm run blender:check` after setup to check the reference scenes without generating a video. Use `npm run blender:check -- --exports` on the production machine to also verify five existing movies against their local timing and motion evidence.
+
 ```bash
 npm install
 npm run setup:py     # only if .venv is missing

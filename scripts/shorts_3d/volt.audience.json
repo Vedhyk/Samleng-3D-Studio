@@ -1,0 +1,16 @@
+{
+  "persona": "everyday",
+  "question": "What moves the other way every time you ride this hotel elevator?",
+  "assumption": "The motor alone must lift the car and everything in it.",
+  "proof": "Track the red counterweight dropping as the empty car rises. After loading, show the marked wheel reverse while power arrows still head out.",
+  "payoff": "A hidden counterweight can pull an empty car up. With a regenerative drive, the falling heavier side can return energy to the hotel on either trip.",
+  "selected": 0,
+  "reason": "Begin with the viewer’s own ride and let the moving red stack answer the question before discussing electricity.",
+  "hooks": [
+    {"line":"You go up. What goes down?","picture":"Track the empty car up as a red counterweight enters from above.","trigger":"everyday_mystery"},
+    {"line":"Look behind this elevator wall.","picture":"Slide the shaft wall away to expose two connected masses.","trigger":"hidden_world"},
+    {"line":"Which side will fall first?","picture":"Freeze the empty car level with the red plates, then release the brake.","trigger":"prediction"},
+    {"line":"Going up can make electricity.","picture":"Follow a light pulse from the spinning motor into a hotel room.","trigger":"reversal"},
+    {"line":"Follow this elevator cable.","picture":"Travel over the gold wheel and descend to the red stack.","trigger":"causal_chain"}
+  ]
+}

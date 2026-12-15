@@ -1,8 +1,9 @@
 """The upper reach and the bowl of hills around the lower basin."""
 from math import pi, sin, cos, tau
 from random import Random
-from lake_art import Batch, solid, group
-from falkirk_art import R, H, END, arc, curve, line, plate
+from engine.mesh import Batch, solid, group
+from falkirk_art import R, H, END
+from engine.mesh import arc, curve, line, plate
 
 
 def supports():

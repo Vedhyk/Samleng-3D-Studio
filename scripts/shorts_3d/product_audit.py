@@ -72,6 +72,8 @@ def decode_check(video, data, report, motion_proof=None):
             prev=core
         if stream.stdout.read() or stream.wait()!=0:
             raise ValueError('Unexpected frame count or decode error')
+    if data.get('story_version') == 1:
+        check_outro_motion(deltas, data['shots'][-1]['first'])
     result={}
     for name in data['production']['checks']:
         i=data['events'][name]-1
@@ -91,3 +93,9 @@ def decode_check(video, data, report, motion_proof=None):
             raise ValueError(f'Inspect silent or static event {name}: {entry}')
         result[name]=entry
     return result
+
+
+def check_outro_motion(deltas, first):
+    # Exclude the cut itself. Require sustained movement inside the closing shot.
+    if sum(d >= .2 for d in deltas[first:]) < 6:
+        raise ValueError('Static outro. Animate the closing shot before the final hold.')

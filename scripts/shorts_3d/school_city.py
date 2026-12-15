@@ -2,7 +2,8 @@
 import bpy
 import random
 from math import pi, sin, cos, tau
-from lake_art import Batch, material, M, solid, group
+from engine.mesh import Batch, solid, group
+from engine.materials import material, M
 
 def palette():
     for name,rgb in dict(brick=(.59,.13,.052),brick2=(.39,.066,.028),sand=(.86,.69,.46),

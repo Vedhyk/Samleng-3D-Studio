@@ -66,7 +66,7 @@ def probe(plan,preview):
     data=json.loads(plan.read_text())
     checks=json.loads(plan.with_suffix('.motion.json').read_text())
     module=importlib.import_module(Path(data['production']['builder']).stem)
-    state=module.setup(preview)
+    state=module.setup(preview,data['lip_sync']) if 'lip_sync' in data else module.setup(preview)
     args=state if isinstance(state,tuple) else (state,)
     scene=bpy.context.scene
     scene.frame_end=data['frames']

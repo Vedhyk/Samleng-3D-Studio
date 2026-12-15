@@ -3,13 +3,13 @@ from pathlib import Path
 import sys,json,bpy
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from lake_art import setup_light
+from engine.daylight import setup_light
 from school_city import palette,school,district
 from school_cast import flatbed,child,course
 from school_feet import supports
 from school_action import pose
 from lake_traffic import car
-from lake_art import solid
+from engine.mesh import solid
 
 def setup(preview):
     s=setup_light(preview)

@@ -61,5 +61,59 @@
     "loudness_lufs": -13.35,
     "true_peak_dbtp": -2.16,
     "peak_cps": 19.74
+  },
+  {
+    "slug": "cargo-test",
+    "subject": "Scotland\u2019s Falkirk Wheel",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.36,
+    "true_peak_dbtp": -2.21,
+    "peak_cps": 21.18
+  },
+  {
+    "slug": "hotel-volt",
+    "subject": "Regenerative hotel elevator",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.37,
+    "true_peak_dbtp": -2.24,
+    "peak_cps": 22.89
+  },
+  {
+    "slug": "photo-finish",
+    "subject": "Rolling ball race",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.39,
+    "true_peak_dbtp": -2.14,
+    "peak_cps": 25.59
+  },
+  {
+    "slug": "summit-race",
+    "subject": "Rolling ball race",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.15,
+    "true_peak_dbtp": -2.3,
+    "peak_cps": 25.59
+  },
+  {
+    "slug": "summit-duel",
+    "subject": "Rolling ball race",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.16,
+    "true_peak_dbtp": -2.24,
+    "peak_cps": 25.59
+  },
+  {
+    "slug": "summit-voices",
+    "subject": "Rolling ball race",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.05,
+    "true_peak_dbtp": -2.24,
+    "peak_cps": 20.0
   }
 ]

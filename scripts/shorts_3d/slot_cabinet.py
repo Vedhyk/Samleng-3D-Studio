@@ -1,6 +1,6 @@
 """Exterior jade-enamel cabinet, payline bezel, handle assembly, and front coin tray."""
 from math import cos, sin, tau
-from lake_art import Batch, group, solid
+from engine.mesh import Batch, group, solid
 
 
 def build_cabinet(root):

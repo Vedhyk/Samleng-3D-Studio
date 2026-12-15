@@ -1,0 +1,10 @@
+{
+  "frames": 90,
+  "selected": "A",
+  "reason": "The cab gives an immediate point of reference. By the midpoint the descending stack and rising cab share the screen. A viewer can follow the question with sound off.",
+  "observations": {
+    "A": {"frame": 43, "line": "You go up. What goes down?", "observation": "The red stack crosses the turquoise cabin at nearly the same height. Both are visible through the second half."},
+    "B": {"frame": 68, "line": "Going up can make electricity.", "observation": "The arrows and the lit window communicate the power path. The cab enters the composition late. Use this angle during the generator explanation."},
+    "C": {"frame": 45, "line": "Follow this elevator cable.", "observation": "The wheel leaves the top edge and the shaft fills the middle. The rapid downward move is better as a transition to the counterweight."}
+  }
+}

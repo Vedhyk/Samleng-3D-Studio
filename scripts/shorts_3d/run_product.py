@@ -8,6 +8,7 @@ import re
 import subprocess
 from pathlib import Path
 from product_contract import validate, pages
+from scene_dependencies import scene_sources
 from product_speed import draft_frames, draft_sheet
 from shot_render import BLENDER, HERE, ROOT, render, fingerprint
 from episode_finish import prepare, finish
@@ -50,15 +51,30 @@ def _validate_observation(key, value):
 def inputs(plan):
     data=json.loads(plan.read_text())
     p=validate(data)
+    from audience_plan import validate_opening
+    validate_opening(data)
     if 'creative_brief' in data:
         validate_creative_brief(data['creative_brief'])
+    if 'story_version' in data or 'creative_brief' in data:
+        from audit_script import audit_v5_plan
+        report = audit_v5_plan(data)
+        if 'story_version' in data and not report['ok']:
+            raise ValueError(report['issues'])
+        for finding in report['issues'] + report['warnings']:
+            print('Script audit:', finding)
     builder=HERE/p['builder']
-    deps=[HERE/(s+'.py') for s in ('lookdev','pool_materials','build_world',
-                                  'pool_full_50s','scene_qa','product_settings')]
-    deps.extend(HERE/f for f in p.get('deps',[]))
+    # Follow local imports without executing Blender. Keep explicit dynamic inputs.
+    declared = [HERE/f for f in p.get('deps', [])]
+    sources = scene_sources(HERE, [builder, *(f for f in declared if f.suffix == '.py')])
+    deps = sorted((set(sources) | set(declared)) - {builder})
     deps.extend(ROOT/f for f in p.get('assets',[]))
     motion=plan.with_suffix('.motion.json')
     if motion.is_file():
+        if 'story_version' in data:
+            probes = json.loads(motion.read_text())
+            for shot in data['shots']:
+                if shot['beat'] == 'proof' and shot['cue'] not in probes:
+                    raise ValueError(f"Missing proof motion probe for {shot['cue']}")
         deps.append(motion)
     elif 'creative_brief' in data:
         raise ValueError(f'V5 episode requires motion probe config: {motion.name}')
@@ -74,9 +90,13 @@ def inputs(plan):
 
 def version(plan,builder,deps):
     shared=['run_product','product_contract','episode_audio','episode_finish','speech_spans',
-            'product_audit','build_sound','shot_render','audit_script','contact_sheet','motion_probe']
+            'product_audit','story_pacing','build_sound','shot_render','audit_script','contact_sheet','motion_probe']
     data=json.loads(plan.read_text())
+    from blender_checks import dependencies
+    shared.extend(dependencies(data['production']))
     shared.append('product_speed')
+    if 'audience' in data:
+        shared.append('audience_plan')
     audio=[HERE/f for f in data['production'].get('audio_deps',[])]
     if data['production'].get('overlay')=='rice':
         shared.append('rice_overlay')
@@ -133,9 +153,11 @@ def run(plan,preview=False,pictures_only=False,observations=None,critic_only=Fal
         if report['verdict']!='PASS':
             raise ValueError(f'Critic blocked final render: {report["diagnoses"]}')
     if not pictures_only:
+        from blender_checks import visibility
+        visibility(plan,data,preview)
         prepared=prepare(plan,out)
         if not preview:
-            for name in ('master.wav','captions.ass','timings.json'):
+            for name in ('master.wav','captions.ass','timings.json','pacing.json'):
                 if (preview_dir/name).read_bytes()!=(out/name).read_bytes():
                     raise ValueError(f'{name} changed after preview. Inspect the new preview first.')
     motion_proof=None
@@ -154,7 +176,7 @@ def run(plan,preview=False,pictures_only=False,observations=None,critic_only=Fal
         kit=target/f'{slug}-preview-kit'
         files=[str(target/f'{slug}-preview.mp4'),str(kit/'captions.srt'),str(kit/'thumbnail.jpg')]
         files.extend(str(kit/f'check-{i+1}.jpg') for i in range(len(pages(data))))
-        files.extend(str(out/f) for f in ('master.wav','captions.ass','timings.json'))
+        files.extend(str(out/f) for f in ('master.wav','captions.ass','timings.json','pacing.json'))
         info=dict(version=stamp,files=files,media=fingerprint(files,stamp))
         (out/'preview.json').write_text(json.dumps(info,indent=2))
         critique_episode(out,require_review=False)
@@ -171,6 +193,7 @@ def cli(default=None):
         parser.add_argument('plan',type=Path)
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--draft',action='store_true',help='Preview key frames only, no audio or approval')
+    mode.add_argument('--plan-speech', type=Path, metavar='NEW_PLAN', help='Compile a story from measured Edge speech')
     mode.add_argument('--preview',action='store_true')
     mode.add_argument('--review',nargs=4,metavar=('MUTED_HOOK','PHYSICS','CAMERA_AND_TEXT','SOUND_AND_END'))
     mode.add_argument('--critic',action='store_true')
@@ -181,6 +204,9 @@ def cli(default=None):
         parser.error('--draft already renders pictures only')
     notes=dict(zip(('hook','mechanism','framing','audio'),args.review)) if args.review else None
     plan=default or args.plan.resolve()
+    if args.plan_speech:
+        from audio_first_plan import plan_speech
+        return plan_speech(plan, args.plan_speech.resolve())
     options=(plan,args.preview,args.pictures_only,notes,args.critic,args.draft)
     if not args.brief or args.draft or notes:
         return run(*options)

@@ -1,7 +1,7 @@
 """Painted launch with a tapered bow. Local +Y points down the upper canal."""
 from math import tau
-from lake_art import Batch, group, solid
-from falkirk_art import arc
+from engine.mesh import Batch, group, solid
+from engine.mesh import arc
 
 # Stations give the half-beam along the hull, shared with the overflow model.
 STATIONS = [(-3.65,.47),(-3.46,.74),(-3,.85),(-2.4,.86),(1.85,.86),

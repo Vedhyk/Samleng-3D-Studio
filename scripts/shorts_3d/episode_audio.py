@@ -27,10 +27,16 @@ def micro_fade(audio, fade_samples=144):
 
 
 def speech(data,out,groups):
-    if bs.EDGE_VOICE == 'Kokoro-bm_george':
+    if 'cast' not in data and bs.EDGE_VOICE == 'Kokoro-bm_george':
         from local_narration import assemble
         return assemble(data, out)
     lines=list(takes(data['cards'],groups))
+    if 'cast' in data:
+        import dialogue
+        dialogue.bind(lines, data['shots'], data['cast'])
+        for line,shot in zip(lines,data['shots']):
+            if any(data['cards'][j-1]['shot']!=shot['shot'] for j in line['ids']):
+                raise ValueError('Dialogue take crosses a shot boundary')
     if not bs.prefetch_neural(lines):
         raise RuntimeError('Final requires cached or available neural voice and boundaries')
     bus=np.zeros(data['frames']*1600)
@@ -46,12 +52,22 @@ def speech(data,out,groups):
         bus[a:a+len(audio)]=micro_fade(audio)
         stats.append(dict(voice=voice,start=line['start'],duration=len(audio)/bs.RATE,tempo=tempo,
                           spans=aligned,ids=line['ids']))
+        if 'cast' in data:
+            if voice!=line['voice']:
+                raise ValueError('Dialogue voice fallback')
+            stats[-1].update(speaker=line['speaker'],rate=line['rate'])
         for j,idx in enumerate(line['ids']):
             c=data['cards'][idx-1]
             first=round((line['start']+aligned[j][0]['start'])*30)+1
             if j:
                 data['cards'][idx-2]['last']=first-1
             c['first']=first
+            if 'cast' in data:
+                c['speaker']=line['speaker']
+    if 'cast' in data:
+        sync=dialogue.cues(bus,stats,data['cast'])
+        if data.setdefault('lip_sync',sync)!=sync:
+            raise ValueError('Dialogue audio or timing changed. Replan speech.')
     for c in data['cards']:
         c['cps']=round(30*len(c['text'])/(c['last']-c['first']+1),2)
     (out/'speech.json').write_text(json.dumps(stats,indent=2))
@@ -75,7 +91,12 @@ def _mix_impact(fx, sample_idx, name, gain, length, rng):
     fx[a:a + len(raw)] += bs.level(raw, gain + jitter_db)
 
 
-def effects(events,length,profile,reveal_path=None):
+def effects(events,length,profile,reveal_path=None,voice=None):
+    if profile.get('ambience')=='summit':
+        from summit_sound import mix
+        if voice is None or len(voice)!=length:
+            raise ValueError('Summit requires a matching narration bus')
+        return mix(events,voice,profile)
     rng=np.random.default_rng(810)
     # Quiet non-tonal kitchen air under the voice. Fade edges to avoid hard cuts.
     air=np.convolve(rng.standard_normal(length),np.hanning(96),'same')
@@ -161,6 +182,10 @@ def bgm_bed(vo, length, profile):
 
 
 def master(vo, fx, out, bgm=None):
+    if fx.ndim==2:
+        vo = vo[:,None]
+        if bgm is not None and bgm.ndim==1:
+            bgm = bgm[:,None]
     mix = vo + fx + (bgm if bgm is not None else 0.0)
     bs.save(out/'mix.wav',mix/max(1,abs(mix).max()*1.02))
     gain=2.

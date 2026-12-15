@@ -1,0 +1,12 @@
+{
+  "name":"hotel-volt",
+  "plan":"volt.json",
+  "audience":"volt.audience.json",
+  "builder":"volt_openings.py",
+  "frames":90,
+  "options":[
+    {"choice":0,"offset":36,"dock":196},
+    {"choice":3,"offset":349,"relay":370,"firstBank":400},
+    {"choice":4,"offset":230,"dock":545}
+  ]
+}

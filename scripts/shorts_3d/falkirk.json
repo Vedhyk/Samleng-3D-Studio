@@ -69,7 +69,7 @@
   "holds":[],
   "production":{
     "slug":"falkirk-wheel","subject":"Scotland’s Falkirk Wheel","builder":"build_falkirk.py","render_contract":"events-v1",
-    "deps":["lake_art.py","falkirk_art.py","falkirk_boat.py","falkirk_land.py","falkirk_machine.py","falkirk_lab.py","falkirk_action.py"],
+    "deps":["falkirk_art.py","falkirk_boat.py","falkirk_land.py","falkirk_machine.py","falkirk_lab.py","falkirk_action.py"],
     "audio_deps":["local_narration.py"],
     "assets":["tmp/pbr_assets/sky.exr"],
     "question":"Which tank is heavier when only one carries a boat?",

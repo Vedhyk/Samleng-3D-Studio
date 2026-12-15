@@ -16,5 +16,75 @@
     "addresses": "static_mechanism_moving_background",
     "files": ["scripts/shorts_3d/run_product.py", "scripts/shorts_3d/episode_finish.py", "scripts/shorts_3d/product_audit.py", "scripts/shorts_3d/test_product.py"],
     "verify": "python3 -m unittest discover -s scripts/shorts_3d -p 'test_*.py'"
+  },
+  {
+    "id": "speech_first_story_v1",
+    "addresses": "story_slot_compression",
+    "files": [
+      "core/video/shortsBlueprint.js",
+      "server/features/shorts-generator/mediaGenerator.js",
+      "scripts/shorts_3d/audio_first_plan.py",
+      "scripts/shorts_3d/story_pacing.py",
+      "scripts/shorts_3d/product_audit.py"
+    ],
+    "verify": "npm test && .venv/bin/python -m unittest discover -s scripts/shorts_3d -p 'test_*.py'"
+  },
+  {
+    "id": "volt_round_rope_pass",
+    "addresses": "volt_square_ropes",
+    "files": [
+      "scripts/shorts_3d/volt_realism.py",
+      "scripts/shorts_3d/check_volt_realism.py"
+    ],
+    "verify": "blender -b --factory-startup --python-exit-code 1 -P scripts/shorts_3d/check_volt_realism.py"
+  },
+  {
+    "id": "protected_reveal_card",
+    "addresses": "answer_before_finish",
+    "files": [
+      "scripts/shorts_3d/story_pacing.py",
+      "scripts/shorts_3d/race.story.json",
+      "scripts/shorts_3d/test_rolling.py"
+    ],
+    "verify": ".venv/bin/python -m unittest discover -s scripts/shorts_3d -p 'test_rolling.py'"
+  },
+  {
+    "id": "silent_held_lane",
+    "addresses": "rolling_preroll",
+    "files": [
+      "scripts/shorts_3d/summit_sound.py",
+      "scripts/shorts_3d/test_soundscape.py"
+    ],
+    "verify": ".venv/bin/python -m unittest discover -s scripts/shorts_3d -p 'test_soundscape.py'"
+  },
+  {
+    "id": "gesture_breath_gap",
+    "addresses": "masked_gesture",
+    "files": [
+      "scripts/shorts_3d/duel.story.json",
+      "scripts/shorts_3d/check_acting.py",
+      "scripts/shorts_3d/test_acting.py"
+    ],
+    "verify": ".venv/bin/python scripts/shorts_3d/check_acting.py tmp/summit-duel_preview"
+  },
+  {
+    "id": "dialogue_dead_air_guard",
+    "addresses": "dialogue_dead_air",
+    "files": [
+      "scripts/shorts_3d/dialogue.py",
+      "scripts/shorts_3d/build_sound.py",
+      "scripts/shorts_3d/test_dialogue.py"
+    ],
+    "verify": ".venv/bin/python -m unittest discover -s scripts/shorts_3d -p 'test_dialogue.py'"
+  },
+  {
+    "id": "cover_blink_guard",
+    "addresses": "cover_blink",
+    "files": [
+      "scripts/shorts_3d/voices.story.json",
+      "scripts/shorts_3d/check_dialogue.py",
+      "scripts/shorts_3d/test_dialogue.py"
+    ],
+    "verify": ".venv/bin/python -m unittest discover -s scripts/shorts_3d -p 'test_dialogue.py'"
   }
 ]

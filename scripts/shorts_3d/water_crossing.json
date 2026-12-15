@@ -132,7 +132,6 @@
   "render_contract": "events-v1",
   "audio_deps": ["lake_sound.py"],
   "deps": [
-    "lake_art.py",
     "lake_traffic.py",
     "lake_site.py",
     "lake_shots.py",

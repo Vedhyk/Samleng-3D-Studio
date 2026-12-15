@@ -1,6 +1,6 @@
 """Internal mechanism: kicker, fan governor, stop pawls, feeler linkage, and coin slide."""
 from math import cos, sin, tau
-from lake_art import Batch, group, solid
+from engine.mesh import Batch, group, solid
 from slot_reels import REEL_X, SHAFT_Y, SHAFT_Z
 
 DISC_X = tuple(x + 0.115 for x in REEL_X)

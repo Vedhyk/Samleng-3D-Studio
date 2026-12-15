@@ -1,8 +1,9 @@
-"""Daylight, finishes and profiled steel in the XZ plane. Axle runs on Y."""
-from math import sin, cos, tau, pi
+"""Falkirk dimensions and palette. Keep older episode imports working."""
 import bpy
-from mathutils import Vector
-from lake_art import Batch, M, material, setup_light
+from engine.mesh import Batch, arc, curve, line, plate
+from engine.camera import lens, progress, ease
+from engine.materials import M, material
+from engine.daylight import setup_light
 
 R = 6.6
 OFFSET = .46
@@ -83,56 +84,3 @@ def light(preview):
         links.new(noise.outputs['Fac'],bump.inputs['Height'])
         links.new(bump.outputs[0],nodes.get('Principled BSDF').inputs['Normal'])
     return scene
-
-
-def arc(batch, center, inner, outer, depth, key, start=0, stop=tau, count=96):
-    """A closed section follows an arc. Open segments get end caps."""
-    x,y,z = center
-    rows = []
-    for i in range(count+1):
-        a = start+(stop-start)*i/count
-        rows.append([(x+r*sin(a),y+t*depth/2,z+r*cos(a))
-                     for r,t in ((inner,1),(outer,1),(outer,-1),(inner,-1))])
-    batch.rings(rows,key,abs(stop-start-tau)>.0001)
-
-
-def line(batch, points, radius, key, n=10):
-    for a,b in zip(points,points[1:]):
-        batch.rod(a,b,radius,key,n)
-
-
-def curve(p,q,r,s,n=22):
-    return [tuple(a*(1-t)**3+3*b*t*(1-t)**2+3*c*t*t*(1-t)+d*t**3
-                  for a,b,c,d in zip(p,q,r,s)) for t in (i/n for i in range(n+1))]
-
-
-def plate(batch, outline, y, depth, key):
-    from mathutils.geometry import tessellate_polygon
-    pts = [Vector((x,z,0)) for x,z in outline]
-    if sum(a.x*b.y-a.y*b.x for a,b in zip(pts,pts[1:]+pts[:1])) < 0:
-        pts.reverse()
-    n = len(pts)
-    tris = tessellate_polygon([pts])
-    faces = list(tris)+[tuple(n+j for j in reversed(t)) for t in tris]
-    faces += [(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)]
-    batch.poly([(p.x,y+side*depth/2,p.y) for side in (-1,1) for p in pts],faces,key)
-
-
-def lens(scene, target, az, elevation, width, focal=55):
-    """Width at the subject plane is in model units for a portrait sensor."""
-    cam = scene.camera
-    cam.data.lens = focal
-    cam.data.sensor_fit = 'VERTICAL'
-    cam.data.sensor_height = 36
-    eye = Vector((cos(elevation)*sin(az),-cos(elevation)*cos(az),sin(elevation)))
-    cam.location = Vector(target)+eye*(width*focal/(36*9/16))
-    cam.rotation_euler = (-eye).to_track_quat('-Z','Y').to_euler()
-
-
-def progress(f,a,b):
-    return min(1,max(0,(f-a)/(b-a)))
-
-
-def ease(f,a,b):
-    t = progress(f,a,b)
-    return t*t*(3-2*t)
