@@ -1,0 +1,29 @@
+{
+  "plant": {
+    "object": "Gold shoe",
+    "axis": "x",
+    "window": [
+      -40,
+      0
+    ],
+    "min_px": 25
+  },
+  "swap": {
+    "object": "Blue shoe",
+    "axis": "x",
+    "window": [
+      -40,
+      0
+    ],
+    "min_px": 25
+  },
+  "push": {
+    "object": "Door panel",
+    "axis": "x",
+    "window": [
+      -27,
+      0
+    ],
+    "min_px": 25
+  }
+}

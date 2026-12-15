@@ -1,0 +1,7 @@
+{
+  "handle_pull": {"object": "HandleKnob", "axis": "y", "window": [-70, 0], "min_px": 40},
+  "kicker_snap": {"object": "KickerFinger", "axis": "y", "window": [-7, 0], "min_px": 8},
+  "feeler_block": {"object": "FeelerTip", "axis": "-x", "window": [-25, 0], "min_px": 8},
+  "feeler_pass": {"object": "FeelerTip", "axis": "-x", "window": [-35, 0], "min_px": 18},
+  "coin_tray_1": {"object": "CoinMesh_0", "axis": "y", "window": [-40, 0], "min_px": 15}
+}

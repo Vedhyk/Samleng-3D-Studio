@@ -27,6 +27,7 @@ export function probeShortsCapabilities() {
   const hyperframes = hasBinary('hyperframes', [path.join(process.env.HOME || '', '.npm-global/bin/hyperframes')])
   const blender = hasBinary('blender', ['/Applications/Blender.app/Contents/MacOS/blender'])
   const sculta = hasBinary('sculta', [path.join(process.env.HOME || '', '.cargo/bin/sculta')])
+  const rustBlenderMcp = hasBinary('rust-blender-mcp', [path.join(process.env.HOME || '', '.cargo/bin/rust-blender-mcp')])
   const reaVideo = hasBinary('rea-video')
 
   return {
@@ -35,8 +36,9 @@ export function probeShortsCapabilities() {
     hyperframes: Boolean(hyperframes),
     blender: Boolean(blender),
     sculta: Boolean(sculta),
+    rustBlenderMcp: Boolean(rustBlenderMcp),
     reaVideo: Boolean(reaVideo),
-    paths: { ffmpeg, ytDlp, hyperframes, blender, sculta, reaVideo },
+    paths: { ffmpeg, ytDlp, hyperframes, blender, sculta, rustBlenderMcp, reaVideo },
     recommendedEngine: blender ? 'blender_eevee' : 'hyperframes_25d'
   }
 }

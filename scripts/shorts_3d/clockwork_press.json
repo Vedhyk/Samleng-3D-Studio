@@ -1,0 +1,281 @@
+{
+  "creative_brief": {
+  "curiosity": "How can a spinning wheel reverse a press without reversing itself?",
+  "visual_hook": "A brass stamp hits a coral pad and springs back while a marked flywheel turns clockwise.",
+  "hidden_mechanism": "A crank pin slides across a horizontal slot while fixed guides constrain the ram vertically.",
+  "visual_proof": "At frame 1396 both wheels point down. Only the outer pin brings the stamp to the pad. Compare with the opposite extremes 45 frames earlier.",
+  "creative_differentiation": "A pocket letterpress in a print shop. Ivory enamel, vermilion ink pads and cyan yoke with a measured gap test.",
+  "payoff": "Moving the pin twice as far from the axle doubles stroke at the same cycle rate.",
+  "weakest_shot": "Twin press test. Check pad clearance and keep comparison type clear of both rods.",
+  "score_order": "Accuracy, clarity, motion out of five",
+  "concepts": [
+    {
+      "title": "Twin presses and a missed contact",
+      "score": [
+        5,
+        5,
+        5
+      ],
+      "assessment": "Impact reads muted. Same speed and unequal travel make the gap predictable on a phone."
+    },
+    {
+      "title": "Trace a displacement graph",
+      "score": [
+        5,
+        3,
+        4
+      ],
+      "assessment": "Precise prediction but small axes compete with the pin and weaken muted recognition."
+    },
+    {
+      "title": "Exploded bearing stack",
+      "score": [
+        4,
+        3,
+        3
+      ],
+      "assessment": "Layers show assembly clearly but separation hides contact and gives no obvious prediction."
+    }
+  ],
+  "selected_concept": 0,
+  "selection_reason": "A visible gap answers a physical question even without narration. Lock the two shafts to one phase."
+},
+  "fps": 30,
+  "frames": 1440,
+  "holds": [
+    
+  ],
+  "events": {
+  "drive": 1,
+  "strike": 16,
+  "rebound": 31,
+  "section": 151,
+  "slow": 331,
+  "slide": 451,
+  "lift": 606,
+  "returning": 692,
+  "compare": 931,
+  "proof": 1396,
+  "tap76": 76,
+  "tap136": 136,
+  "tap196": 196,
+  "tap256": 256,
+  "tap316": 316,
+  "tap421": 421,
+  "tap541": 541,
+  "tap841": 841,
+  "tap946": 946,
+  "tap1036": 1036,
+  "tap1126": 1126,
+  "tap1216": 1216,
+  "tap1306": 1306
+},
+  "shots": [
+    {"shot": "strike", "first": 1, "last": 150, "picture": "Guarded press in three-quarter view, follow the brass die.", "audio": "Leave first strike alone."},
+    {"shot": "inside", "first": 151, "last": 330, "picture": "Remove the front guard in section. Face the crank.", "audio": "Identify pin over soft pad hits."},
+    {"shot": "slot", "first": 331, "last": 540, "picture": "Move close to the pin and rails.", "audio": "Slow the impacts with the wheel."},
+    {"shot": "guides", "first": 541, "last": 750, "picture": "Reveal fixed bushings and both rod ends.", "audio": "Follow the rising rod through the bearings."},
+    {"shot": "return", "first": 751, "last": 930, "picture": "Look across the lower rail to the die and pad.", "audio": "Hear the next landing."},
+    {"shot": "test", "first": 931, "last": 1170, "picture": "Two complete presses, same phase.", "audio": "Introduce a prediction, leave room to watch."},
+    {"shot": "answer", "first": 1171, "last": 1440, "picture": "Hold the paired comparison through successive hits.", "audio": "Land the outer die and leave the last lift open."}
+  ],
+  "cards": [
+    {"id": 1, "first": 31, "last": 89, "shot": "strike", "text": "The wheel spins one way."},
+    {"id": 2, "first": 90, "last": 149, "shot": "strike", "text": "Why does the stamp reverse?"},
+    {"id": 3, "first": 154, "last": 196, "shot": "inside", "text": "Look behind the cover."},
+    {"id": 4, "first": 197, "last": 239, "shot": "inside", "text": "That yellow pin"},
+    {"id": 5, "first": 240, "last": 282, "shot": "inside", "text": "sits off center,"},
+    {"id": 6, "first": 283, "last": 326, "shot": "inside", "text": "so it travels in a circle."},
+    {"id": 7, "first": 335, "last": 381, "shot": "slot", "text": "The pin slides sideways"},
+    {"id": 8, "first": 382, "last": 429, "shot": "slot", "text": "inside the blue frame."},
+    {"id": 9, "first": 430, "last": 477, "shot": "slot", "text": "We call it a yoke."},
+    {"id": 10, "first": 479, "last": 540, "shot": "slot", "text": "Watch the slot."},
+    {"id": 11, "first": 546, "last": 612, "shot": "guides", "text": "Guides block sideways motion."},
+    {"id": 12, "first": 613, "last": 679, "shot": "guides", "text": "But when the pin rises,"},
+    {"id": 13, "first": 680, "last": 746, "shot": "guides", "text": "it lifts the whole yoke."},
+    {"id": 14, "first": 756, "last": 811, "shot": "return", "text": "As the pin falls,"},
+    {"id": 15, "first": 812, "last": 867, "shot": "return", "text": "it pushes the lower rail."},
+    {"id": 16, "first": 868, "last": 924, "shot": "return", "text": "Down goes the stamp."},
+    {"id": 17, "first": 935, "last": 982, "shot": "test", "text": "Now both wheels turn"},
+    {"id": 18, "first": 983, "last": 1031, "shot": "test", "text": "at the same speed."},
+    {"id": 19, "first": 1032, "last": 1080, "shot": "test", "text": "Which stamp hits the pad?"},
+    {"id": 20, "first": 1086, "last": 1168, "shot": "test", "text": "Look at each axle."},
+    {"id": 21, "first": 1174, "last": 1238, "shot": "answer", "text": "The right pin sits twice as far"},
+    {"id": 22, "first": 1239, "last": 1304, "shot": "answer", "text": "from the center."},
+    {"id": 23, "first": 1309, "last": 1350, "shot": "answer", "text": "That doubles the stroke."},
+    {"id": 24, "first": 1351, "last": 1392, "shot": "answer", "text": "Same rhythm,"},
+    {"id": 25, "first": 1393, "last": 1434, "shot": "answer", "text": "twice the travel."}
+  ],
+  "takes": [
+    [1, 2],
+    [3, 4, 5, 6],
+    [7, 8, 9],
+    [10],
+    [11, 12, 13],
+    [14, 15, 16],
+    [17, 18, 19],
+    [20],
+    [21, 22],
+    [23, 24, 25]
+  ],
+  "production": {
+  "slug": "clockwork-press",
+  "subject": "Scotch yoke press",
+  "builder": "build_clockwork_press.py",
+  "deps": [
+    "press_parts.py",
+    "press_studio.py"
+  ],
+  "assets": [],
+  "question": "How can a spinning wheel reverse a press without reversing itself?",
+  "payoff": "Moving the pin twice as far from the axle doubles stroke at the same cycle rate.",
+  "physics": "Rotated Scotch yoke with ideal sliding fit. z = -r cos(theta), x = -r sin(theta), stroke = 2r. Model radii 0.20 and 0.40.",
+  "reference": "https://www.tecquipment.com/assets/documents/datasheets/ES14-Simple-Mechanisms-Datasheet.pdf page 1. Observed slotted slider, offset pin and guide. Rotated for vertical output. Press, pad, housing and radii are schematic.",
+  "environment_theme": "Letterpress ink laboratory",
+  "environment": "A pocket letterpress in a print shop. Ivory enamel, vermilion ink pads and cyan yoke with a measured gap test.",
+  "camera": "Oblique exterior, axial cutaway, slot macro, bearing and contact details, matched pair.",
+  "materials": "Glazed bone case, anodized blue yoke, yellow pin, brass tooling and ink-red pads.",
+  "cover": "WHY DOES IT REVERSE?",
+  "cover_frame": 196,
+  "title": "Why the Stamp Reverses",
+  "description": "A Scotch yoke turns a circle into a straight stroke. Watch the two pin positions in this schematic press.",
+  "order": [
+    [
+      "drive",
+      "strike",
+      "rebound",
+      "section",
+      "slow",
+      "slide",
+      "lift",
+      "returning",
+      "compare",
+      "proof"
+    ]
+  ],
+  "checks": [
+    "strike",
+    "tap421",
+    "proof"
+  ],
+  "impacts": [
+    [
+      "strike",
+      "thump",
+      -22
+    ],
+    [
+      "proof",
+      "thump",
+      -22
+    ],
+    [
+      "tap76",
+      "thump",
+      -22
+    ],
+    [
+      "tap136",
+      "thump",
+      -22
+    ],
+    [
+      "tap196",
+      "thump",
+      -22
+    ],
+    [
+      "tap256",
+      "thump",
+      -22
+    ],
+    [
+      "tap316",
+      "thump",
+      -22
+    ],
+    [
+      "tap421",
+      "thump",
+      -22
+    ],
+    [
+      "tap541",
+      "thump",
+      -22
+    ],
+    [
+      "tap841",
+      "thump",
+      -22
+    ],
+    [
+      "tap946",
+      "thump",
+      -22
+    ],
+    [
+      "tap1036",
+      "thump",
+      -22
+    ],
+    [
+      "tap1126",
+      "thump",
+      -22
+    ],
+    [
+      "tap1216",
+      "thump",
+      -22
+    ],
+    [
+      "tap1306",
+      "thump",
+      -22
+    ]
+  ],
+  "caption_y": 226,
+  "cover_y": 245,
+  "notes": [
+    [
+      160,
+      325,
+      540,
+      430,
+      "CRANK PIN",
+      "55E6FF"
+    ],
+    [
+      341,
+      535,
+      540,
+      430,
+      "SCOTCH YOKE",
+      "FFED78"
+    ],
+    [
+      939,
+      1168,
+      540,
+      470,
+      "SAME SPEED",
+      "FFFFFF"
+    ],
+    [
+      1174,
+      1440,
+      540,
+      470,
+      "1\u00d7 STROKE      /      2\u00d7 STROKE",
+      "66E9FF"
+    ]
+  ],
+  "stills": [
+    30,
+    1351,
+    1385,
+    1439
+  ]
+}
+}

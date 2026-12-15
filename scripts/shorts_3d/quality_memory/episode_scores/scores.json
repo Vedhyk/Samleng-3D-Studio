@@ -7,5 +7,59 @@
     "loudness_lufs": -13.34,
     "true_peak_dbtp": -2.35,
     "peak_cps": 15.36
+  },
+  {
+    "slug": "clockwork-press",
+    "subject": "Scotch yoke press",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.39,
+    "true_peak_dbtp": -2.16,
+    "peak_cps": 17.69
+  },
+  {
+    "slug": "water-over-cars",
+    "subject": "Veluwemeer aqueduct",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.41,
+    "true_peak_dbtp": -2.01,
+    "peak_cps": 19.74
+  },
+  {
+    "slug": "airport-waterfall",
+    "subject": "Jewel Changi Rain Vortex",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.41,
+    "true_peak_dbtp": -1.97,
+    "peak_cps": 19.62
+  },
+  {
+    "slug": "walking-school",
+    "subject": "Lagena school relocation",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.37,
+    "true_peak_dbtp": -2.27,
+    "peak_cps": 19.2
+  },
+  {
+    "slug": "falkirk-wheel",
+    "subject": "Scotland\u2019s Falkirk Wheel",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.05,
+    "true_peak_dbtp": -2.31,
+    "peak_cps": 16.76
+  },
+  {
+    "slug": "slot-machine",
+    "subject": "slot-machine",
+    "verdict": "PASS",
+    "diagnosis_count": 0,
+    "loudness_lufs": -13.35,
+    "true_peak_dbtp": -2.16,
+    "peak_cps": 19.74
   }
 ]

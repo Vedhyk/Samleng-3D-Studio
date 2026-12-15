@@ -1,0 +1,29 @@
+{
+  "raised": {
+    "object": "Tip",
+    "window": [
+      -20,
+      0
+    ],
+    "axis": "-x",
+    "min_px": 12
+  },
+  "passage": {
+    "object": "Door",
+    "window": [
+      -9,
+      0
+    ],
+    "axis": "x",
+    "min_px": 37
+  },
+  "seat": {
+    "object": "Beam",
+    "window": [
+      -23,
+      0
+    ],
+    "axis": "y",
+    "min_px": 15
+  }
+}

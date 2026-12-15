@@ -2,7 +2,7 @@
 
 ## 1. Verify what is being shown
 
-Find the physical design, a diagram or product reference and credible sources before specifying dimensions or temperatures. Cite the source for each quantitative claim. Distinguish a schematic from an exact commercial assembly. For this episode see [temperature-sensitive ferrite](https://patents.google.com/patent/US5111026A/en), [spring reset](https://patents.google.com/patent/GB2057858A/en) and [pressure and boiling](https://www.exploratorium.edu/food/pressure-cooking). Do not extend a temperature switch into a safety guarantee.
+Find the physical design, a diagram or product reference and credible sources before specifying dimensions or temperatures. Cite the source for each quantitative claim. Distinguish a schematic from an exact commercial assembly. For the rice cooker example only, see [temperature-sensitive ferrite](https://patents.google.com/patent/US5111026A/en), [spring reset](https://patents.google.com/patent/GB2057858A/en) and [pressure and boiling](https://www.exploratorium.edu/food/pressure-cooking). Do not extend a temperature switch into a safety guarantee.
 
 ## 2. Write around the action
 

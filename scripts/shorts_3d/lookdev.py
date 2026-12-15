@@ -139,3 +139,46 @@ def product_camera(scene, eye, aim, width):
     camera.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
     camera.data.sensor_fit='HORIZONTAL'
     camera.data.lens=direction.length*camera.data.sensor_width/width
+
+
+def apply_toon_npr(mat, lit_hex='#E6A832', shadow_hex='#6E4812', threshold=0.35):
+    """Convert a material into a crisp 2-tone cel-shaded NPR shader for EEVEE Next."""
+    if not mat:
+        return mat
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    diff = nt.nodes.new('ShaderNodeBsdfDiffuse')
+    s2rgb = nt.nodes.new('ShaderNodeShaderToRGB')
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.interpolation = 'CONSTANT'
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = hex_rgba(shadow_hex)
+    ramp.color_ramp.elements[1].position = float(threshold)
+    ramp.color_ramp.elements[1].color = hex_rgba(lit_hex)
+    nt.links.new(diff.outputs['BSDF'], s2rgb.inputs['Shader'])
+    nt.links.new(s2rgb.outputs['Color'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], out.inputs['Surface'])
+    return mat
+
+
+def add_line_art_outline(scene, collection=None, thickness=4, color=(0.04, 0.04, 0.04, 1.0)):
+    """Add a Blender 5.x Grease Pencil Line Art outline object for comic/cel-shaded episodes."""
+    gp_data = bpy.data.grease_pencils.new('LineArtOutline')
+    gp_obj = bpy.data.objects.new('LineArtOutline', gp_data)
+    scene.collection.objects.link(gp_obj)
+    layer = gp_data.layers.new('Lines', set_active=True)
+    layer.frames.new(1)
+    gmat = bpy.data.materials.new('LineArtInk')
+    bpy.data.materials.create_gpencil_data(gmat)
+    gmat.grease_pencil.color = color
+    gp_data.materials.append(gmat)
+    mod = gp_obj.modifiers.new('LineArt', type='LINEART')
+    mod.source_type = 'COLLECTION' if collection is not None else 'SCENE'
+    if collection is not None:
+        mod.source_collection = collection
+    mod.target_layer = layer.name
+    mod.target_material = gmat
+    mod.thickness = int(thickness)
+    return gp_obj

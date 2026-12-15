@@ -15,12 +15,12 @@ export const ZACKD_STYLE_SPEC = Object.freeze({
   width: 1080,
   height: 1920,
   fps: 30,
-  durationSec: { min: 35, target: 54, max: 60 },
+  durationSec: { min: 35, target: 54, max: 75 },
   shotCount: { min: 20, target: 26, max: 32 },
-  firstCutSec: { min: 1.5, target: 2.2, max: 2.8 },
-  shotDurationSec: { min: 0.7, avgTarget: 2.1, medianTarget: 1.45, max: 4.5 },
-  twistShotDurationSec: { min: 0.6, max: 1.5 },
-  wps: { min: 2.5, target: 2.87, max: 3.2 },
+  firstCutSec: { min: 1.4, target: 2.0, max: 2.6 },
+  shotDurationSec: { min: 0.7, avgTarget: 2.0, medianTarget: 1.45, max: 5.0 },
+  twistShotDurationSec: { min: 0.6, max: 1.8 },
+  wps: { min: 2.6, target: 3.0, max: 3.4 },
   studioVoid: {
     neutralInner: '#3fd4dc',
     neutralOuter: '#1fb5be',
@@ -60,8 +60,9 @@ export const BEAT_STRUCTURE = Object.freeze([
   { id: 'hook', label: 'Hook & Relatable Setup', shareStart: 0.0, shareEnd: 0.1, mood: 'curious' },
   { id: 'failure', label: 'Obvious Attempt Fails', shareStart: 0.1, shareEnd: 0.35, mood: 'playful' },
   { id: 'mechanism', label: 'Clever Physical Mechanism', shareStart: 0.35, shareEnd: 0.65, mood: 'clever' },
-  { id: 'twist', label: 'Twist / Hidden Flaw (+35% Cuts)', shareStart: 0.65, shareEnd: 0.85, mood: 'tense' },
-  { id: 'reveal', label: 'Real-World Reveal & Punchline', shareStart: 0.85, shareEnd: 1.0, mood: 'dark_reveal' }
+  { id: 'twist', label: 'Twist / Hidden Flaw (+35% Cuts)', shareStart: 0.62, shareEnd: 0.8, mood: 'tense' },
+  { id: 'reveal', label: 'Real-World Reveal & Punchline', shareStart: 0.8, shareEnd: 0.91, mood: 'dark_reveal' },
+  { id: 'outro', label: 'Payoff Hold & Curiosity CTA', shareStart: 0.91, shareEnd: 1.0, mood: 'dark_reveal' }
 ])
 
 export function countSpokenWords(text) {
@@ -90,7 +91,7 @@ export function snapShotTimings(shots, { targetWps = ZACKD_STYLE_SPEC.wps.target
     const minDur = isTwist ? ZACKD_STYLE_SPEC.twistShotDurationSec.min : ZACKD_STYLE_SPEC.shotDurationSec.min
     const maxDur = idx === 0
       ? ZACKD_STYLE_SPEC.firstCutSec.max
-      : (isTwist ? 2.4 : ZACKD_STYLE_SPEC.shotDurationSec.max)
+      : (shot.beat === 'outro' ? 3.5 : (isTwist ? 2.8 : ZACKD_STYLE_SPEC.shotDurationSec.max))
 
     let startSec = cursor
     let endSec

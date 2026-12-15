@@ -1,4 +1,7 @@
+import fs from 'node:fs'
 import path from 'node:path'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { registerCompleteBuilds } from './completeBuilds.js'
 import {
   BEAT_STRUCTURE,
@@ -143,6 +146,43 @@ export function registerShortsGeneratorRoutes(server, { rootDir, readJson, sendJ
       sendJson(res, 200, { success: true, ...result })
     } catch (err) {
       sendJson(res, 500, { success: false, error: err.message || 'Render build failed.' })
+    }
+  })
+
+  const execFileAsync = promisify(execFile)
+  server.middlewares.use('/api/shorts-generator/critic', async (req, res) => {
+    if (req.method !== 'POST') return sendJson(res, 405, { success: false, error: 'Method not allowed' })
+    try {
+      const body = await readJson(req)
+      const slug = String(body.slug || '').trim().replace(/[^a-zA-Z0-9_-]/g, '')
+      if (!slug) return sendJson(res, 400, { success: false, error: 'Valid slug is required.' })
+      const previewDir = path.resolve(rootDir, 'tmp', `${slug}_preview`)
+      const tmpRoot = path.resolve(rootDir, 'tmp')
+      if (!previewDir.startsWith(tmpRoot + path.sep)) {
+        return sendJson(res, 400, { success: false, error: 'Invalid preview directory.' })
+      }
+      if (!fs.existsSync(previewDir)) {
+        return sendJson(res, 404, { success: false, error: 'Preview directory not found.' })
+      }
+      const venvPython = path.join(rootDir, '.venv', 'bin', 'python')
+      const pythonBin = fs.existsSync(venvPython) ? venvPython : 'python3'
+      const script = [
+        'import json, sys',
+        'sys.path.insert(0, sys.argv[3])',
+        'from review.visual_critic import critique_episode',
+        'report = critique_episode(sys.argv[1], require_review=sys.argv[2] == "1")',
+        'print(json.dumps(report))',
+      ].join('; ')
+      const shorts3dDir = path.resolve(process.cwd(), 'scripts', 'shorts_3d')
+      const { stdout } = await execFileAsync(
+        pythonBin,
+        ['-c', script, previewDir, body.requireReview === true ? '1' : '0', shorts3dDir],
+        { cwd: rootDir, timeout: 15000 }
+      )
+      const report = JSON.parse(stdout.trim())
+      sendJson(res, 200, { success: true, report })
+    } catch (err) {
+      sendJson(res, 500, { success: false, error: err.message || 'Critic audit failed.' })
     }
   })
 }

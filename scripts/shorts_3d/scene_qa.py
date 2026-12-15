@@ -3,6 +3,7 @@ Catches framing clips, velocity pops, frozen shots, un-applied Booleans, .001 du
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
+from review.spatial_checks import check_buried_objects, check_geometry_budget
 
 W, H = 1080, 1920
 
@@ -105,6 +106,30 @@ def run_scene_qa(scene, f0=1, f1=None, hero_names=None, sample_step=15):
         errors.append('frozen_scene: zero motion detected across sampled frames')
     elif total_steps > 0 and (static_steps / total_steps) > 0.15:
         warnings.append(f'high_static_ratio: {static_steps}/{total_steps} sampled intervals static (>15%)')
+
+    # 4. Spatial buried-object & triangle-budget checks (Pascal author-scene-checks / compile pattern)
+    bboxes, total_tris = [], 0
+    for obj in scene.objects:
+        if obj.type != 'MESH' or obj.hide_render:
+            continue
+        ev = obj.evaluated_get(dg)
+        mesh = ev.to_mesh()
+        try:
+            total_tris += sum(max(1, len(p.vertices) - 2) for p in mesh.polygons)
+        finally:
+            ev.to_mesh_clear()
+        zs = [(ev.matrix_world @ Vector(c)).z for c in ev.bound_box]
+        lname = obj.name.lower()
+        bboxes.append({
+            'name': obj.name,
+            'min_z': min(zs),
+            'max_z': max(zs),
+            'hide_render': obj.hide_render,
+            'is_ground': any(k in lname for k in ('ground', 'floor', 'terrain', 'water', 'ocean', 'soil')),
+        })
+    for issue in check_buried_objects(bboxes) + check_geometry_budget(total_tris, len(bboxes)):
+        warnings.append(f"{issue['category']}: {issue['defect']}")
+
     return {'ok': len(errors) == 0, 'errors': errors, 'warnings': warnings}
 
 

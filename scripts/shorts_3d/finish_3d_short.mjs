@@ -14,7 +14,7 @@ function fmtAssTime(sec) {
   return `${h}:${String(m).padStart(2, '0')}:${rem}`
 }
 
-export function writeZackDAssCaptions(wordTimings, outAssPath) {
+export function writeZackDAssCaptions(wordTimings, outAssPath, options = {}) {
   const byShot = new Map()
   for (const w of wordTimings || []) {
     const arr = byShot.get(w.shotIndex) || []
@@ -22,14 +22,30 @@ export function writeZackDAssCaptions(wordTimings, outAssPath) {
     byShot.set(w.shotIndex, arr)
   }
 
+  const highlight = Boolean(options.highlight)
+  const highlightColor = options.highlightColor || '00FFFF'
+  const baseColor = options.baseColor || 'FFFFFF'
   const events = []
   for (const words of byShot.values()) {
     for (let i = 0; i < words.length; i += 3) {
       const chunk = words.slice(i, i + 3)
-      const start = fmtAssTime(chunk[0].startSec)
-      const end = fmtAssTime(chunk[chunk.length - 1].endSec + 0.04)
-      const text = chunk.map((w) => w.word).join(' ').replace(/\n/g, ' ')
-      events.push(`Dialogue: 0,${start},${end},ZackD,,0,0,0,,${text}`)
+      if (highlight) {
+        chunk.forEach((activeWord, activeIdx) => {
+          const start = fmtAssTime(activeWord.startSec)
+          const nextStart = activeIdx + 1 < chunk.length ? chunk[activeIdx + 1].startSec : activeWord.endSec + 0.04
+          const end = fmtAssTime(Math.max(activeWord.endSec, nextStart))
+          const text = chunk
+            .map((w, idx) => `{\\c&H${idx === activeIdx ? highlightColor : baseColor}&}${w.word}`)
+            .join(' ')
+            .replace(/\n/g, ' ')
+          events.push(`Dialogue: 0,${start},${end},ZackD,,0,0,0,,${text}`)
+        })
+      } else {
+        const start = fmtAssTime(chunk[0].startSec)
+        const end = fmtAssTime(chunk[chunk.length - 1].endSec + 0.04)
+        const text = chunk.map((w) => w.word).join(' ').replace(/\n/g, ' ')
+        events.push(`Dialogue: 0,${start},${end},ZackD,,0,0,0,,${text}`)
+      }
     }
   }
 

@@ -1,11 +1,14 @@
 """One runner for new mechanical explainers. Use only project-owned scene scripts."""
 import argparse
+import contextlib
+import time
 import json
 import os
 import re
 import subprocess
 from pathlib import Path
 from product_contract import validate, pages
+from product_speed import draft_frames, draft_sheet
 from shot_render import BLENDER, HERE, ROOT, render, fingerprint
 from episode_finish import prepare, finish
 from creative_director import validate_creative_brief
@@ -59,7 +62,8 @@ def inputs(plan):
         deps.append(motion)
     elif 'creative_brief' in data:
         raise ValueError(f'V5 episode requires motion probe config: {motion.name}')
-    for file in [builder,*deps]:
+    audio=[HERE/f for f in p.get('audio_deps',[])]
+    for file in [builder,*deps,*audio]:
         if not file.resolve().is_relative_to(ROOT) or not file.is_file():
             raise ValueError(f'Invalid local dependency {file}')
     font=Path('/System/Library/Fonts/Supplemental/Arial Bold.ttf')
@@ -72,11 +76,13 @@ def version(plan,builder,deps):
     shared=['run_product','product_contract','episode_audio','episode_finish','speech_spans',
             'product_audit','build_sound','shot_render','audit_script','contact_sheet','motion_probe']
     data=json.loads(plan.read_text())
+    shared.append('product_speed')
+    audio=[HERE/f for f in data['production'].get('audio_deps',[])]
     if data['production'].get('overlay')=='rice':
         shared.append('rice_overlay')
     sounds=[ROOT/'promo-video/assets-library/sfx'/f'{name}.mp3'
             for _,name,_ in data['production']['impacts'] if name.startswith('click')]
-    return fingerprint([plan,builder,*deps,*sounds,*(HERE/f'{name}.py' for name in shared)],
+    return fingerprint([plan,builder,*deps,*audio,*sounds,*(HERE/f'{name}.py' for name in shared)],
                        [os.environ.get(k) for k in ('SAMLENG_3D_VOICE','SAMLENG_3D_RATE')])
 
 
@@ -97,13 +103,21 @@ def review(preview_dir,stamp,observations=None):
         raise ValueError('Inspect the preview and record the review before final rendering.')
 
 
-def run(plan,preview=False,pictures_only=False,observations=None,critic_only=False):
+def run(plan,preview=False,pictures_only=False,observations=None,critic_only=False,draft=False):
     data,builder,deps=inputs(plan)
     slug=data['production']['slug']
     stamp=version(plan,builder,deps)
     preview_dir=ROOT/'tmp'/f'{slug}_preview'
     out=preview_dir if preview else ROOT/'tmp'/f'{slug}_final'
+    if draft:
+        selected=draft_frames(data)
+        folder=render(plan,builder,preview_dir,True,deps,selected=selected)
+        result=draft_sheet(folder,selected,data['fps'])
+        stats=json.loads((folder/'draft.json').read_text())
+        print(f"Draft only: {len(selected)} samples, {stats['rendered']} rendered. {result}")
+        return result
     if critic_only:
+        review(preview_dir,stamp)
         report=critique_episode(preview_dir,require_review=True)
         print(json.dumps(report,indent=2))
         if report['verdict']!='PASS':
@@ -124,16 +138,16 @@ def run(plan,preview=False,pictures_only=False,observations=None,critic_only=Fal
             for name in ('master.wav','captions.ass','timings.json'):
                 if (preview_dir/name).read_bytes()!=(out/name).read_bytes():
                     raise ValueError(f'{name} changed after preview. Inspect the new preview first.')
-    frames=render(plan,builder,out,preview,deps)
-    if pictures_only:
-        return frames
     motion_proof=None
-    if plan.with_suffix('.motion.json').is_file():
+    if not pictures_only and plan.with_suffix('.motion.json').is_file():
         proof_path=out/'motion_proof.json'
         subprocess.run([BLENDER,'-b','--factory-startup','-t','4','--python-exit-code','1',
                         '-P',str(HERE/'motion_probe.py'),'--',str(plan),str(proof_path),
                         *(['--preview'] if preview else [])],check=True,cwd=ROOT)
         motion_proof=json.loads(proof_path.read_text())
+    frames=render(plan,builder,out,preview,deps)
+    if pictures_only:
+        return frames
     finish(slug,plan,frames,preview,prepared,motion_proof=motion_proof)
     if preview:
         target=ROOT/'promo-video/export'
@@ -156,13 +170,46 @@ def cli(default=None):
     if default is None:
         parser.add_argument('plan',type=Path)
     mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--draft',action='store_true',help='Preview key frames only, no audio or approval')
     mode.add_argument('--preview',action='store_true')
     mode.add_argument('--review',nargs=4,metavar=('MUTED_HOOK','PHYSICS','CAMERA_AND_TEXT','SOUND_AND_END'))
     mode.add_argument('--critic',action='store_true')
     parser.add_argument('--pictures-only',action='store_true')
+    parser.add_argument('--brief',action='store_true',help='Save verbose output under tmp and print a summary')
     args=parser.parse_args()
+    if args.draft and args.pictures_only:
+        parser.error('--draft already renders pictures only')
     notes=dict(zip(('hook','mechanism','framing','audio'),args.review)) if args.review else None
-    run(default or args.plan.resolve(),args.preview,args.pictures_only,notes,args.critic)
+    plan=default or args.plan.resolve()
+    options=(plan,args.preview,args.pictures_only,notes,args.critic,args.draft)
+    if not args.brief or args.draft or notes:
+        return run(*options)
+    data,_,_=inputs(plan)
+    slug=data['production']['slug']
+    stage='preview' if args.preview or args.critic else 'final'
+    out=ROOT/'tmp'/f'{slug}_{stage}'
+    out.mkdir(exist_ok=True,parents=True)
+    log=out/('critic.log' if args.critic else 'production.log')
+    start=time.monotonic()
+    try:
+        with log.open('w') as stream, contextlib.redirect_stdout(stream):
+            result=run(*options)
+    except Exception:
+        print(f'Details: {log}')
+        raise
+    if args.critic:
+        print(f"Critic {result['verdict']} | {out/'critic_report.json'}")
+        return result
+    stats=json.loads((out/'frames.json').read_text())
+    summary=f"{stage} {time.monotonic()-start:.1f}s | rendered {stats['rendered']}/{stats['expected']}"
+    if args.pictures_only:
+        print(summary,'|',stats['path'])
+        return result
+    audit=json.loads((out/'audit.json').read_text())
+    suffix='preview' if args.preview else f"{data['frames']/data['fps']:g}s"
+    print(f"{summary} | {audit['i']} LUFS | {audit['tp']} dBTP | {len(pages(data))} sheets")
+    print(ROOT/'promo-video/export'/f'{slug}-{suffix}.mp4')
+    return result
 
 
 if __name__=='__main__':

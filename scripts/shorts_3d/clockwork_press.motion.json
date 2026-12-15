@@ -1,0 +1,29 @@
+{
+  "strike": {
+    "object": "Index",
+    "window": [
+      -10,
+      0
+    ],
+    "axis": "y",
+    "min_px": 12
+  },
+  "tap421": {
+    "object": "Pin head",
+    "window": [
+      -10,
+      0
+    ],
+    "axis": "y",
+    "min_px": 12
+  },
+  "proof": {
+    "object": "Index",
+    "window": [
+      -10,
+      0
+    ],
+    "axis": "y",
+    "min_px": 12
+  }
+}

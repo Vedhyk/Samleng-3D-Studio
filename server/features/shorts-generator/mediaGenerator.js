@@ -141,7 +141,7 @@ export async function synthesizeBlueprintVoice({ blueprint, outDir, pythonPath }
   const inputJson = path.join(voiceDir, 'shots_in.json')
   const outputJson = path.join(voiceDir, 'timings.json')
   const voiceName = blueprint.language === 'km' ? 'km-KH-PisethNeural' : 'en-US-AndrewNeural'
-  const rate = blueprint.language === 'km' ? '+0%' : '-14%'
+  const rate = blueprint.language === 'km' ? '+2%' : '+6%'
 
   fs.writeFileSync(inputJson, JSON.stringify({
     voice: voiceName,
@@ -197,7 +197,7 @@ async def synth_one(idx, text, target_dur=None):
             # Pad natural trailing breath to hit exact target_dur (0.00s drift!)
             af = f"apad,atrim=0:{target_dur:.4f}"
     else:
-        af = "apad=pad_dur=0.28"
+        af = "apad=pad_dur=0.12"
 
     subprocess.run([
         "ffmpeg", "-y", "-i", clean_wav, "-af", af,

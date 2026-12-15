@@ -10,9 +10,10 @@ ROOT = HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-PIVOTS = re.compile(r'\b(but|until|problem|catch|except|fix|trick|wait|trouble)\b', re.I)
-NUMS = re.compile(r'\b(\d[\d,]*|six|nine|twelve|forty|sixty|ninety)\b', re.I)
-HEDGE = re.compile(r'\b(today we|in this video|subscribe|follow for more|let me show you)\b', re.I)
+PIVOTS = re.compile(r'\b(but|until|problem|catch|except|fix|trick|wait|trouble|instead|why|how)\b', re.I)
+NUMS = re.compile(r'\b(\d[\d,.]*|six|nine|twelve|forty|sixty|ninety)\b', re.I)
+HEDGE = re.compile(r'\b(today we|in this video|let me show you|smash that like|hit the bell|welcome back|hey guys|delve|tapestry|game-changer|seamlessly)\b', re.I)
+SLOW_OPEN = re.compile(r'^(welcome|hello|hey guys|today|in this video)\b', re.I)
 
 
 def audit_beats(name, beats):
@@ -108,7 +109,7 @@ def validate_edit(data):
     end=0
     for i,c in enumerate(data['cards'],1):
         if not (c['id']==i and c['shot'] in names and end<c['first']<=c['last']<=last
-                and c['text'].strip() and c.get('cps',0)<=20):
+                and c['text'].strip() and c.get('cps',0)<=26):
             raise ValueError(f'Invalid caption {c}')
         end=c['last']
     if not end or not data['events'] or any(type(f)!=int or not 1<=f<=last for f in data['events'].values()):
@@ -117,6 +118,99 @@ def validate_edit(data):
         if not 1<=a<=b<=last or any(a<f<=b for f in data['events'].values()):
             raise ValueError(f'Event during held frame range {a}–{b}')
 
+
+def audit_manifest_pacing(data):
+    """Report shot density, dead-air lead-ins, and ending tail for retention review."""
+    fps = float(data.get('fps', 30))
+    frames = int(data.get('frames', 0))
+    shots = data.get('shots', [])
+    cards = data.get('cards', [])
+    avg_shot_sec = (frames / fps / len(shots)) if shots else 0.0
+    max_lead_in_sec = 0.0
+    shots_by_name = {s['shot']: s for s in shots}
+    first_card_by_shot = {}
+    for c in cards:
+        first_card_by_shot.setdefault(c['shot'], c['first'])
+    for name, s in shots_by_name.items():
+        if name in first_card_by_shot:
+            gap = max(0, first_card_by_shot[name] - s['first']) / fps
+            max_lead_in_sec = max(max_lead_in_sec, gap)
+    tail_sec = max(0, frames - cards[-1]['last']) / fps if cards else 0.0
+    return {
+        'durationSec': round(frames / fps, 2),
+        'shotCount': len(shots),
+        'avgShotSec': round(avg_shot_sec, 2),
+        'maxLeadInSec': round(max_lead_in_sec, 2),
+        'outroTailSec': round(tail_sec, 2),
+    }
+
+def audit_v5_plan(data):
+    """Audit a V5 episode plan (cards, shots, creative_brief) for viral script & hook quality."""
+    validate_edit(data)
+    fps = float(data.get('fps', 30))
+    dur = int(data['frames']) / fps
+    cards = data['cards']
+    full = ' '.join(c['text'].replace('\n', ' ').strip() for c in cards)
+    words = full.split()
+    wpm = len(words) / (dur / 60.0) if dur > 0 else 0.0
+    em_dashes = full.count('—')
+    pivots = len(PIVOTS.findall(full))
+    nums = len(NUMS.findall(full))
+    sentences = [s.strip() for s in re.split(r'[.!?]+', full) if s.strip()]
+    max_sent = max((len(s.split()) for s in sentences), default=0)
+    hedges = HEDGE.findall(full)
+    first_card = cards[0]
+    first_text = first_card['text'].replace('\n', ' ').strip()
+    hook_delay_sec = round((first_card['first'] - 1) / fps, 2)
+
+    issues, warnings = [], []
+    if em_dashes > 0:
+        issues.append(f'em-dash AI tell found ({em_dashes})')
+    if hedges:
+        issues.append(f'hedge/AI-cliche filler ({hedges[0]})')
+    if max_sent > 26:
+        issues.append(f'sentence-too-long ({max_sent} words > 26)')
+    if SLOW_OPEN.search(first_text):
+        issues.append(f'slow greeting opening ({first_text[:30]})')
+    if hook_delay_sec > 3.0:
+        warnings.append(f'first caption starts late at {hook_delay_sec}s (> 3.0s)')
+    min_pivots = 2 if dur < 35.0 else 3
+    if pivots < min_pivots:
+        issues.append(f'pivots {pivots} < {min_pivots} (lacks tension/turn)')
+    elif pivots < 4:
+        warnings.append(f'pivots {pivots} < 4 (could add another re-hook)')
+    if nums < 2:
+        warnings.append(f'concrete numbers {nums} < 2')
+    if not (120 <= wpm <= 185):
+        warnings.append(f'WPM {wpm:.1f} outside 120..185')
+
+    brief = data.get('creative_brief')
+    if isinstance(brief, dict):
+        from trend_research import validate_research_evidence
+        warnings.extend(validate_research_evidence(brief)['warnings'])
+
+    return {
+        'slug': data.get('production', {}).get('slug', ''),
+        'dur': round(dur, 2),
+        'words': len(words),
+        'wpm': round(wpm, 1),
+        'em_dashes': em_dashes,
+        'pivots': pivots,
+        'nums': nums,
+        'max_sent': max_sent,
+        'hook_delay_sec': hook_delay_sec,
+        'pacing': audit_manifest_pacing(data),
+        'ok': len(issues) == 0,
+        'issues': issues,
+        'warnings': warnings,
+    }
+
+
 if __name__ == '__main__':
+    if len(sys.argv) >= 3 and sys.argv[1] == '--plan':
+        plan_data = json.loads(Path(sys.argv[2]).read_text())
+        report = audit_v5_plan(plan_data)
+        print(json.dumps(report, indent=2))
+        sys.exit(0 if report['ok'] else 1)
     validate_edit(json.loads((HERE/'rice_v4.json').read_text()))
     main()

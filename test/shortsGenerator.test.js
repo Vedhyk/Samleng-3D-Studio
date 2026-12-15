@@ -12,7 +12,8 @@ import {
 } from '../core/video/shortsBlueprint.js'
 import { buildDeterministicBlueprint } from '../server/features/shorts-generator/scriptDirector.js'
 import { parseEbur128Summary, parseFfmpegSceneCuts } from '../server/features/shorts-generator/referenceAnalyzer.js'
-import { buildScultaProp, generateScultaPropDsl } from '../server/features/shorts-generator/propBuilder.js'
+import { buildScultaEvalArgs, buildScultaProp, generateScultaPropDsl } from '../server/features/shorts-generator/propBuilder.js'
+import { buildAudioFilterComplex, resolveShortSfxPath } from '../server/features/shorts-generator/audioMixer.js'
 import { buildBlenderEeveeScript, buildHyperFramesComposition } from '../server/features/shorts-generator/sceneRenderer.js'
 import { registerShortsGeneratorRoutes } from '../server/features/shorts-generator/routes.js'
 
@@ -96,8 +97,44 @@ test('Shorts Generator — Dual Renderers, Sculta Props & Routes', async (t) => 
   await t.test('Sculta prop builder writes valid .sculta DSL cleanly', async () => {
     const { dsl } = generateScultaPropDsl({ propName: 'vault_lock', cutaway: true })
     assert.match(dsl, /shell\(0\.08\)/)
+    assert.match(dsl, /_cut\s*=/)
+
+    const gear = generateScultaPropDsl({ propName: 'clock_drive', template: 'gear_assembly' })
+    assert.match(gear.dsl, /gear\(14/)
+    assert.match(gear.dsl, /group\("clock_drive\/drive_gear"\)/)
+
+    const valve = generateScultaPropDsl({ propName: 'pipe_valve', template: 'valve_bisect' })
+    assert.match(valve.dsl, /bisect\(/)
+
+    const args = buildScultaEvalArgs({ dslPath: '/tmp/a.sculta', glbPath: '/tmp/a.glb', previewPath: '/tmp/a.png' })
+    assert.equal(args.includes('--in'), false, 'sculta-cli does not accept --in')
+    assert.equal(args[args.length - 1], '/tmp/a.sculta')
+    assert.ok(args.includes('--scene'))
+    assert.ok(args.includes('--critique'))
+
     const res = await buildScultaProp({ propName: 'vault_lock', dsl, outDir: path.join(tmpDir, 'props') })
     assert.ok(fs.existsSync(res.dslPath))
+  })
+
+  await t.test('Audio mixer builds sidechain ducking + 48kHz resample and procedural Foley fallback', () => {
+    const filters = buildAudioFilterComplex({
+      hasBgm: true,
+      bgmInputIdx: 1,
+      sfxEntries: [{ inputIdx: 2, shotIndex: 0, delayMs: 80 }],
+      totalSec: 12,
+      revealStartSec: 6.5
+    }).join(';')
+    assert.match(filters, /sidechaincompress=/)
+    assert.match(filters, /lowpass=f=2200/)
+    assert.match(filters, /loudnorm=.*,aresample=48000\[out\]/)
+
+    const sfxCache = path.join(tmpDir, 'sfx_cache')
+    const wavPath = resolveShortSfxPath('whoosh_cutaway', path.join(tmpDir, 'missing_sfx'), {
+      rootDir: process.cwd(),
+      cacheDir: sfxCache
+    })
+    assert.ok(wavPath && wavPath.endsWith('.wav') && fs.existsSync(wavPath))
+    assert.ok(fs.statSync(wavPath).size > 1000)
   })
 
   await t.test('Routes register cleanly and handle GET /spec + POST /script + POST /render', async () => {
@@ -132,5 +169,34 @@ test('Shorts Generator — Dual Renderers, Sculta Props & Routes', async (t) => 
     )
     assert.equal(renderRes.statusCode, 200)
     assert.ok(fs.existsSync(renderRes.payload.package.htmlPath))
+
+    const criticBadRes = {}
+    await handlers.get('/api/shorts-generator/critic')(
+      { method: 'POST', body: { slug: '' } },
+      criticBadRes
+    )
+    assert.equal(criticBadRes.statusCode, 400)
+
+    const criticMissingRes = {}
+    await handlers.get('/api/shorts-generator/critic')(
+      { method: 'POST', body: { slug: 'nonexistent_test_slug', requireReview: false } },
+      criticMissingRes
+    )
+    assert.equal(criticMissingRes.statusCode, 404)
+
+    const criticDir = path.join(tmpDir, 'tmp', 'critic_route_test_preview')
+    fs.mkdirSync(criticDir, { recursive: true })
+    try {
+      const criticRes = {}
+      await handlers.get('/api/shorts-generator/critic')(
+        { method: 'POST', body: { slug: 'critic_route_test', requireReview: false } },
+        criticRes
+      )
+      assert.equal(criticRes.statusCode, 200)
+      assert.equal(criticRes.payload.success, true)
+      assert.equal(criticRes.payload.report.verdict, 'FAIL')
+    } finally {
+      fs.rmSync(criticDir, { recursive: true, force: true })
+    }
   })
 })

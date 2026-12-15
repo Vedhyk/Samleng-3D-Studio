@@ -125,6 +125,14 @@ export function buildHyperFramesComposition(blueprint, outDir, { wordTimings = n
       -webkit-text-stroke: 4px ${ZACKD_STYLE_SPEC.captions.strokeColor}; paint-order: stroke fill;
       text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 0 8px 20px rgba(0,0,0,0.55);
     }
+    #outro-badge {
+      position: absolute; left: 50%; top: 14%; transform: translate(-50%, 16px) scale(0.94);
+      opacity: 0; pointer-events: none; z-index: 12;
+      padding: 16px 34px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82); border: 2px solid rgba(63, 212, 220, 0.7);
+      color: #fff; font-size: 32px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
   </style>
 </head>
 <body>
@@ -138,6 +146,7 @@ export function buildHyperFramesComposition(blueprint, outDir, { wordTimings = n
       </div>
     </div>
     <div id="vignette"></div>
+    <div id="outro-badge">${escapeHtml(blueprint.brandTag || 'SAMLENG 3D')}</div>
     <div id="caption-layer"><span id="caption-text"></span></div>
     ${audioTag}
   </div>
@@ -148,13 +157,15 @@ export function buildHyperFramesComposition(blueprint, outDir, { wordTimings = n
     const shotImg = document.getElementById('shot-img');
     const orb = document.getElementById('prop-orb');
     const captionEl = document.getElementById('caption-text');
+    const outroBadge = document.getElementById('outro-badge');
 
     const tl = gsap.timeline({ paused: true });
     for (const s of DATA.shots) {
       const color = DATA.actorColors[s.actor] || '#2563EB';
       const isMacro = String(s.shotType || '').includes('macro') || String(s.shotType || '').includes('cu');
       const isTwist = s.beat === 'twist';
-      const isDark = s.lighting === 'dark_reveal' || s.beat === 'reveal';
+      const isOutro = s.beat === 'outro';
+      const isDark = s.lighting === 'dark_reveal' || s.beat === 'reveal' || isOutro;
       const baseScale = Number(s.cropScale) || (isMacro ? 1.06 : 1.01);
       const scaleFrom = baseScale;
       const scaleTo = Number((baseScale + (isTwist ? 0.11 : (isMacro ? 0.09 : 0.06))).toFixed(3));
@@ -177,6 +188,11 @@ export function buildHyperFramesComposition(blueprint, outDir, { wordTimings = n
       }, null, s.startSec);
       if (!s.videoFile) tl.fromTo(rig, { scale: scaleFrom, x: -panX, rotationZ: rotZ }, { scale: scaleTo, x: panX, rotationZ: -rotZ * 0.4, duration: Math.max(0.25, s.durationSec), ease: 'none' }, s.startSec);
       else tl.set(rig, { scale: 1, x: 0, rotationZ: 0 }, s.startSec);
+      if (isOutro) {
+        tl.to(outroBadge, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.6)' }, s.startSec);
+      } else {
+        tl.set(outroBadge, { opacity: 0 }, s.startSec);
+      }
     }
     for (const c of DATA.captions) {
       tl.call(() => { captionEl.textContent = c.text; }, null, c.startSec);

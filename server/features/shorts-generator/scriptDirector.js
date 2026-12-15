@@ -12,6 +12,19 @@ function maybeNormalize(text, language) {
   return language === 'km' ? normalizeKhmer(s) : s
 }
 
+export function inferShotSize(shotType) {
+  const t = String(shotType || '').toLowerCase()
+  if (t.includes('cutaway')) return 'cutaway'
+  if (t.includes('macro')) return 'macro'
+  if (t.includes('wide') || t.includes('establishing')) return 'wide'
+  if (t.includes('cu') || t.includes('close')) return 'closeup'
+  return 'medium'
+}
+
+function withShotSizes(shots) {
+  return shots.map((s) => (s.shotSize ? s : { ...s, shotSize: inferShotSize(s.shotType) }))
+}
+
 /**
  * Builds a high-craft deterministic 24-shot Zack D. Films 5-beat blueprint for any topic.
  * Used as a fast zero-latency baseline or when no LLM provider is configured.
@@ -33,7 +46,7 @@ export function buildDeterministicBlueprint({ topic, language = 'en', brandTag =
     ? buildMitmShots(brandTag)
     : (isKm ? buildKhmerTemplateShots(cleanTopic, brandTag) : buildEnglishTemplateShots(cleanTopic, brandTag))
 
-  const shots = snapShotTimings(rawShots)
+  const shots = snapShotTimings(withShotSizes(rawShots))
   const blueprint = {
     id: `short-${Date.now().toString(36)}`,
     title: cleanTopic.slice(0, 60),
@@ -71,7 +84,8 @@ function buildEnglishTemplateShots(topic, brandTag) {
     { beat: 'twist', shotType: 'macro_cutaway', camera: 'top_cu', lighting: 'studio_teal', actor: 'Mechanism', prop: 'orange_teeth', sfx: 'pop_misalign', narration: `That forces the teeth out of alignment permanently.` },
     { beat: 'reveal', shotType: 'med_dark', camera: 'slow_push', lighting: 'dark_reveal', actor: 'Mechanism', prop: 'real_world_cutaway', sfx: 'dark_synth_hit', narration: `This exact angled-wedge trick is why tiny metal hooks` },
     { beat: 'reveal', shotType: 'ots_cu', camera: 'orbit_15', lighting: 'dark_reveal', actor: 'Mechanism', prop: 'stress_meter', sfx: 'ui_chime', narration: `can hold over fifty pounds of sideways force,` },
-    { beat: 'reveal', shotType: 'high_cu', camera: 'slow_push', lighting: 'dark_reveal', actor: 'You', prop: `branded_housing:${brandTag}`, sfx: 'final_sting', narration: `yet open in a split second with two fingers.` }
+    { beat: 'reveal', shotType: 'high_cu', camera: 'slow_push', lighting: 'dark_reveal', actor: 'You', prop: `branded_housing:${brandTag}`, sfx: 'final_sting', narration: `yet open in a split second with two fingers.` },
+    { beat: 'outro', shotType: 'med_dark', camera: 'orbit_15', lighting: 'dark_reveal', actor: 'Mechanism', prop: `branded_housing:${brandTag}`, sfx: 'ui_chime', narration: `What everyday mechanism should we cut open next?` }
   ]
 }
 
@@ -99,7 +113,8 @@ function buildKhmerTemplateShots(topic, brandTag) {
     'នោះធ្វើឱ្យធ្មេញខូចជួរភ្លាមៗ។',
     'បច្ចេកទេសស្នូលមុំនេះហើយដែលធ្វើឱ្យទំពក់តូចៗ',
     'អាចទ្រាំកម្លាំងទាញចំហៀងបានយ៉ាងធ្ងន់',
-    'ប៉ុន្តែអាចបើកវិញក្នុងមួយវិនាទីដោយម្រាមដៃពីរ។'
+    'ប៉ុន្តែអាចបើកវិញក្នុងមួយវិនាទីដោយម្រាមដៃពីរ។',
+    'តើអ្នកចង់ឱ្យយើងវែកមើលគ្រឿងម៉ាស៊ីនអ្វីបន្ទាប់ទៀត?'
   ]
   const base = buildEnglishTemplateShots('this mechanism', brandTag)
   return base.map((shot, idx) => ({
@@ -126,7 +141,8 @@ export async function generateShortsBlueprint({
   const prompt = [
     `You are a Zack D. Films 3D Shorts director. Create a 22-26 shot vertical Short blueprint about: "${topic}".`,
     `Language: ${language === 'km' ? 'Khmer (natural spoken Khmer)' : 'English (tight 2nd-person prose)'}.`,
-    `Style rules: 45-56s total, 2.7-3.0 WPS, first cut <= 2.5s, zero intro/CTA, 5 beats (${BEAT_STRUCTURE.map((b) => b.id).join(' -> ')}),`,
+    `Style rules: 45-70s total, 2.8-3.2 WPS, first cut <= 2.2s, zero slow intro, 6 beats (${BEAT_STRUCTURE.map((b) => b.id).join(' -> ')}),`,
+    `never over-compress hooks or punchlines, end with a 2.5s "outro" beat (curiosity question or next-build CTA over "dark_reveal"),`,
     `alternate medium character shots with macro prop/cutaway inserts, color-code actors & props, and switch lighting to "dark_reveal" on the final reveal beat.`,
     referenceSummary ? `Reference pacing: ${referenceSummary.shotCount} shots, avg ${referenceSummary.avgShotSec}s.` : '',
     `Return ONLY valid JSON: { "title": "<=60 chars", "actors": [{"name","role","color","heroProp"}], "shots": [{"beat","shotType","camera","lighting","actor","prop","sfx","narration"}] }`
@@ -140,10 +156,10 @@ export async function generateShortsBlueprint({
     if (!Array.isArray(parsed.shots) || parsed.shots.length < 10) {
       return buildDeterministicBlueprint({ topic, language, brandTag })
     }
-    const normalizedShots = parsed.shots.map((s) => ({
+    const normalizedShots = withShotSizes(parsed.shots.map((s) => ({
       ...s,
       narration: maybeNormalize(s.narration, language)
-    }))
+    })))
     const blueprint = {
       id: `short-${Date.now().toString(36)}`,
       title: maybeNormalize(parsed.title || topic, language).slice(0, 60),

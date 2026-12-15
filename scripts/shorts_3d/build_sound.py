@@ -12,8 +12,8 @@ import numpy as np
 
 RATE=48000
 EDGE_VOICE=os.environ.get('SAMLENG_3D_VOICE','en-US-AndrewNeural')
-EDGE_RATE=os.environ.get('SAMLENG_3D_RATE','+0%')
-BREATH_SEC=.20
+EDGE_RATE=os.environ.get('SAMLENG_3D_RATE','+4%')
+BREATH_SEC=.12
 ROOT=Path(__file__).resolve().parents[2]
 BANK=ROOT/Path('promo-video/assets-library/sfx')
 CUES={

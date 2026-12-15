@@ -1,0 +1,203 @@
+{
+  "fps": 30,
+  "frames": 1860,
+  "creative_brief": {
+    "curiosity": "Why would engineers put a 40-meter waterfall inside an air-conditioned airport without flooding the terminal?",
+    "visual_hook": "A Skytrain glides past a 40-meter indoor waterfall plunging through a glass dome oculus above a tropical forest.",
+    "hidden_mechanism": "The inward-sloped diagrid roof funnels monsoon rain into an aerated oculus, an acrylic baffle funnel, and a basement retention tank with recirculating pumps.",
+    "visual_proof": "F1560. Monsoon rain hits the inward dome, plunges through the oculus into the acrylic funnel and basement tank while the Skytrain passes dry travelers.",
+    "creative_differentiation": "One Jewel Changi toroidal atrium transforms from a tropical flood hazard into a self-draining, evaporatively cooled indoor ecosystem.",
+    "payoff": "An inward-sloped roof turns intense tropical storms into a controlled spillway, closed-loop water feature, and passive atrium cooler.",
+    "weakest_shot": "Check the oculus close-up and acrylic funnel transition so the water column and dry concourse barrier remain legible on a phone screen.",
+    "concepts": [
+      {
+        "title": "Monsoon spillway and closed-loop cutaway",
+        "accuracy": 5,
+        "clarity": 5,
+        "motion": 5,
+        "reason": "Starts with the impossible indoor waterfall + Skytrain, tests a flat-floor flood, then slices the building open to trace the full water and air path."
+      },
+      {
+        "title": "Follow a single raindrop through the pumps",
+        "accuracy": 4,
+        "clarity": 3,
+        "motion": 4,
+        "reason": "Loses the architectural scale of the 200m glass dome and the evaporative cooling effect."
+      },
+      {
+        "title": "Structural steel diagrid load analysis",
+        "accuracy": 4,
+        "clarity": 2,
+        "motion": 3,
+        "reason": "Too abstract for a 1-second muted hook and hides the hydraulic mystery."
+      }
+    ],
+    "selected_concept": 0,
+    "selection_reason": "Tracing monsoon rain from the inward glass funnel through the aerated oculus, acrylic baffle, basement pumps, and cooling downdraft proves both why it exists and why it never floods.",
+    "failure_loops": [
+      {
+        "attempt": "Cut a simple open hole in a flat airport roof.",
+        "failure": "Monsoon water crashes onto the concourse and floods passenger gates.",
+        "fix": "Catch the column inside a lower acrylic funnel and deep basement retention tank."
+      },
+      {
+        "attempt": "Rely on perimeter gutters around a huge glass dome.",
+        "failure": "Tropical downpours overwhelm edge drains while solar heat bakes the atrium.",
+        "fix": "Slope the toroidal roof inward to harvest rain and use the falling water for evaporative downdraft cooling."
+      }
+    ]
+  },
+  "shots": [
+    {"shot": "hook", "first": 1, "last": 120, "picture": "Hero view across terraced forest as Skytrain passes the 40m waterfall.", "audio": "First second muted narration; waterfall wash and train glide."},
+    {"shot": "monsoon", "first": 121, "last": 270, "picture": "Above the toroidal glass dome in heavy tropical rain.", "audio": "Monsoon rain patter on glass."},
+    {"shot": "flood_test", "first": 271, "last": 450, "picture": "Hypothetical flat-floor cutaway flooding around travelers.", "audio": "Heavy splash impact on concrete."},
+    {"shot": "cutaway_reveal", "first": 451, "last": 630, "picture": "Full vertical cutaway of dome, oculus, terraces, and basement.", "audio": "Clean cutaway reveal."},
+    {"shot": "oculus_drop", "first": 631, "last": 840, "picture": "Close-up on aerated oculus nozzles shaping the water column.", "audio": "Aerated water roar."},
+    {"shot": "funnel_trap", "first": 841, "last": 1050, "picture": "Lower acrylic funnel trapping mist below dry concourse.", "audio": "Muted splash inside acrylic shroud."},
+    {"shot": "pump_loop", "first": 1051, "last": 1290, "picture": "Basement tank filling with pumps lifting water up riser pipes.", "audio": "Low mechanical pump hum."},
+    {"shot": "cooling_air", "first": 1291, "last": 1500, "picture": "Cool blue downdraft ribbons spreading across the 5-story forest.", "audio": "Soft rushing air."},
+    {"shot": "proof", "first": 1501, "last": 1710, "picture": "Locked vertical cutaway with rain, vortex, basement tank, and Skytrain.", "audio": "Simultaneous rain, waterfall, and Skytrain pass."},
+    {"shot": "finale", "first": 1711, "last": 1860, "picture": "Golden-hour pull-back of the glowing glass dome and Rain Vortex.", "audio": "Calm waterfall ambience fade."}
+  ],
+  "cards": [
+    {"id": 1, "first": 32, "last": 118, "shot": "hook", "text": "Why put a waterfall\ninside an airport?"},
+    {"id": 2, "first": 124, "last": 195, "shot": "monsoon", "text": "Singapore gets massive\ntropical storms."},
+    {"id": 3, "first": 196, "last": 268, "shot": "monsoon", "text": "Normal roofs push water out."},
+    {"id": 4, "first": 276, "last": 334, "shot": "flood_test", "text": "Dump that inside,"},
+    {"id": 5, "first": 335, "last": 392, "shot": "flood_test", "text": "you flood the concourse."},
+    {"id": 6, "first": 393, "last": 448, "shot": "flood_test", "text": "Spray soaks every gate."},
+    {"id": 7, "first": 456, "last": 512, "shot": "cutaway_reveal", "text": "So they flipped the roof."},
+    {"id": 8, "first": 513, "last": 570, "shot": "cutaway_reveal", "text": "This glass dome is a funnel."},
+    {"id": 9, "first": 571, "last": 628, "shot": "cutaway_reveal", "text": "It catches the rain."},
+    {"id": 10, "first": 636, "last": 702, "shot": "oculus_drop", "text": "At the rim, aerated nozzles"},
+    {"id": 11, "first": 703, "last": 770, "shot": "oculus_drop", "text": "shape the fall into a tight column."},
+    {"id": 12, "first": 771, "last": 836, "shot": "oculus_drop", "text": "Less splash. Controlled drop."},
+    {"id": 13, "first": 846, "last": 914, "shot": "funnel_trap", "text": "Below the floor, an acrylic funnel"},
+    {"id": 14, "first": 915, "last": 982, "shot": "funnel_trap", "text": "traps mist and splash."},
+    {"id": 15, "first": 983, "last": 1046, "shot": "funnel_trap", "text": "Travelers stay completely dry."},
+    {"id": 16, "first": 1056, "last": 1114, "shot": "pump_loop", "text": "A massive basement tank"},
+    {"id": 17, "first": 1115, "last": 1172, "shot": "pump_loop", "text": "stores stormwater for cooling."},
+    {"id": 18, "first": 1173, "last": 1230, "shot": "pump_loop", "text": "When rain stops, pumps"},
+    {"id": 19, "first": 1231, "last": 1288, "shot": "pump_loop", "text": "lift water back to the top."},
+    {"id": 20, "first": 1296, "last": 1364, "shot": "cooling_air", "text": "The falling water pulls warm air down,"},
+    {"id": 21, "first": 1365, "last": 1432, "shot": "cooling_air", "text": "cooling the five-story forest"},
+    {"id": 22, "first": 1433, "last": 1496, "shot": "cooling_air", "text": "before the AC even kicks in."},
+    {"id": 23, "first": 1506, "last": 1572, "shot": "proof", "text": "Stormwater drained."},
+    {"id": 24, "first": 1573, "last": 1638, "shot": "proof", "text": "Air pre-cooled."},
+    {"id": 25, "first": 1639, "last": 1706, "shot": "proof", "text": "Not a single drop on the concourse."},
+    {"id": 26, "first": 1716, "last": 1786, "shot": "finale", "text": "A tropical storm problem,"},
+    {"id": 27, "first": 1787, "last": 1854, "shot": "finale", "text": "turned into the heart of the airport."}
+  ],
+  "takes": [
+    [1],
+    [2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+    [10, 11, 12],
+    [13, 14, 15],
+    [16, 17],
+    [18, 19],
+    [20, 21, 22],
+    [23, 24, 25],
+    [26, 27]
+  ],
+  "events": {
+    "start": 1,
+    "train_pass": 28,
+    "storm_hit": 150,
+    "flood_hit": 330,
+    "slice_open": 465,
+    "oculus_close": 650,
+    "funnel_catch": 880,
+    "pump_start": 1080,
+    "cool_flow": 1330,
+    "proof_align": 1560,
+    "lights_on": 1740,
+    "end": 1860
+  },
+  "holds": [],
+  "production": {
+    "slug": "airport-waterfall",
+    "subject": "Jewel Changi Rain Vortex",
+    "builder": "build_airport_vortex.py",
+    "render_contract": "events-v1",
+    "audio_deps": ["jewel_sound.py"],
+    "deps": [
+      "jewel_art.py",
+      "jewel_dome.py",
+      "jewel_hydraulics.py",
+      "jewel_shots.py"
+    ],
+    "assets": [
+      "tmp/pbr_assets/sky.exr"
+    ],
+    "question": "Why would engineers put a 40-meter waterfall inside an air-conditioned airport without flooding the terminal?",
+    "payoff": "An inward-sloped roof turns intense tropical storms into a controlled spillway, closed-loop water feature, and passive atrium cooler.",
+    "physics": "Schematic architectural cutaway of Jewel Changi's inward toroidal roof, 40m aerated waterfall column, lower acrylic baffle funnel, basement retention tank, riser pumps, and evaporative downdraft.",
+    "environment_theme": "Tropical Singapore glass-and-steel indoor forest atrium",
+    "environment": "Toroidal steel diagrid dome, 5-story terraced garden, Skytrain viaduct, and basement hydraulic plant.",
+    "camera": "Hero atrium opener, aerial monsoon view, hypothetical flood test, full vertical cutaway, oculus and funnel close-ups, and locked proof.",
+    "materials": "Low-iron glass, brushed aluminum, weathered concrete, clear acrylic, aerated water, and lush tropical foliage.",
+    "cover": "WATERFALL IN AN AIRPORT?",
+    "cover_frame": 1560,
+    "cover_y": 230,
+    "caption_y": 225,
+    "title": "Why Does This Airport Have a 40m Waterfall Inside?",
+    "description": "Jewel Changi Airport's Rain Vortex turns tropical monsoon rain into a closed-loop spillway and passive atrium cooler. The flat-floor flood test is hypothetical; the cutaway is schematic.",
+    "sources": [
+      "https://www.safdiearchitects.com/projects/jewel-changi-airport",
+      "https://www.burohappold.com/projects/jewel-changi-airport/",
+      "https://wetdesign.com/projects/jewel-changi-airport"
+    ],
+    "order": [
+      [
+        "start",
+        "train_pass",
+        "storm_hit",
+        "flood_hit",
+        "slice_open",
+        "oculus_close",
+        "funnel_catch",
+        "pump_start",
+        "cool_flow",
+        "proof_align",
+        "lights_on",
+        "end"
+      ]
+    ],
+    "checks": [
+      "train_pass",
+      "flood_hit",
+      "pump_start",
+      "proof_align"
+    ],
+    "impacts": [
+      ["train_pass", "click-soft", -28],
+      ["flood_hit", "thump", -22],
+      ["slice_open", "metal", -26],
+      ["pump_start", "metal", -24],
+      ["proof_align", "click-soft", -28]
+    ],
+    "ambience": "jewel_vortex",
+    "notes": [
+      [32, 118, 540, 406, "JEWEL CHANGI  /  40M", "A9F7FF"],
+      [276, 448, 540, 412, "WHAT IF?    FLAT FLOOR", "FFFFFF"],
+      [456, 628, 540, 414, "INWARD FUNNEL ROOF", "9CF6FF"],
+      [846, 1046, 540, 414, "ACRYLIC BAFFLE", "9CF6FF"],
+      [1056, 1288, 540, 414, "BASEMENT RETENTION", "9CF6FF"],
+      [1296, 1496, 540, 414, "EVAPORATIVE COOLING", "A9F7FF"]
+    ],
+    "stills": [
+      28,
+      180,
+      380,
+      540,
+      720,
+      920,
+      1150,
+      1380,
+      1560,
+      1820
+    ]
+  }
+}

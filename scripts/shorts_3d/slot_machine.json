@@ -1,0 +1,175 @@
+{
+  "creative_brief": {
+    "curiosity": "How does a machine without electronics know when you have won?",
+    "visual_hook": "Within one second, the third reel clicks onto a Lemon beside two matching Bells while the coin tray below stays empty.",
+    "hidden_mechanism": "Perforated steel discs rotate with the reels. Spring-loaded feelers test their final alignment and operate the payout linkage.",
+    "visual_proof": "Identically framed macro shots show a feeler blocked by solid steel, then passing through aligned holes and releasing the payout linkage.",
+    "creative_differentiation": "Let viewers inspect the exact same mechanical decision twice, changing only the third reel's final position.",
+    "payoff": "The reel positions encode the result mechanically. Available feeler travel determines which brass coin slides can move.",
+    "weakest_shot": "The governor-to-pawl connection risks disappearing among overlapping parts. Isolate the timing linkage against a pale backing.",
+    "concepts": [
+      {
+        "title": "One Hole Short: Compare losing and winning spins through the payout mechanism",
+        "score": [10, 10, 9],
+        "assessment": "Viewer can predict payout before coins fall; losing spin teaches the rule and winning spin proves it."
+      },
+      {
+        "title": "The Clockwork Race: Follow stored spring energy through three staggered stops",
+        "score": [9, 8, 10],
+        "assessment": "Strong motion but does not directly answer how the machine reads symbols."
+      },
+      {
+        "title": "The Mechanical Computer: Show how perforated discs encode combinations",
+        "score": [9, 9, 8],
+        "assessment": "Clear encoding but less visceral cause-and-effect than a locked feeler comparison."
+      }
+    ],
+    "selected_concept": 0,
+    "selection_reason": "A locked before/after feeler comparison proves how mechanical hole alignment triggers payout without narration."
+  },
+  "fps": 30,
+  "frames": 1910,
+  "holds": [],
+  "events": {
+    "hook_stop": 22,
+    "handle_pull": 200,
+    "kicker_snap": 315,
+    "stop_1": 540,
+    "stop_2": 620,
+    "stop_3": 700,
+    "feeler_block": 910,
+    "win_align": 1215,
+    "feeler_pass": 1280,
+    "lever_trip": 1295,
+    "slide_release": 1320,
+    "coin_tray_1": 1695,
+    "coin_tray_2": 1709,
+    "coin_tray_3": 1723
+  },
+  "shots": [
+    {"shot": "hook", "first": 1, "last": 90, "picture": "Front payline: third reel clicks onto Lemon beside two Bells. Empty tray below.", "audio": "Crisp reel stop click at F22."},
+    {"shot": "handle", "first": 91, "last": 300, "picture": "Arc to right-side cutaway as handle pulls down, loading spring and retracting feelers.", "audio": "Mechanical ratchet pull and spring load."},
+    {"shot": "kicker", "first": 301, "last": 480, "picture": "Low macro alongside kicker as it snaps forward and accelerates all three star wheels.", "audio": "Sharp kicker snap at F315."},
+    {"shot": "governor", "first": 481, "last": 750, "picture": "Track fan governor against pale backing as three stop pawls drop sequentially.", "audio": "Three staggered pawl clicks at F540, F620, F700."},
+    {"shot": "profile", "first": 751, "last": 870, "picture": "Orbit into profile to reveal perforated satin-steel payout discs behind each reel.", "audio": "Quiet room tone under narration."},
+    {"shot": "loss_proof", "first": 871, "last": 1080, "picture": "Locked macro: feeler enters two Bell holes and hits solid steel on third disc.", "audio": "Hard metal contact at F910."},
+    {"shot": "reset_spin", "first": 1081, "last": 1230, "picture": "Retract feelers, reset and spin to three aligned Bells.", "audio": "Quick mechanical reset and triple stop."},
+    {"shot": "win_proof", "first": 1231, "last": 1470, "picture": "Identical locked macro: aligned holes let feeler pass deeper and trip payout lever.", "audio": "Feeler pass and lever trip clack."},
+    {"shot": "slide_drop", "first": 1471, "last": 1680, "picture": "Descend to sectional brass coin slide withdrawing beneath coin tube.", "audio": "Brass slide clack as coins meter out."},
+    {"shot": "payoff", "first": 1681, "last": 1800, "picture": "Pull back to front view: coins bounce into tray beneath three matching Bells.", "audio": "Coin tray clatter F1695-1723."},
+    {"shot": "outro", "first": 1801, "last": 1910, "picture": "Slow hero orbit around the settled cabinet and coins in the tray as the CTA badge animates in.", "audio": "Closing question CTA over natural mechanical room decay."}
+  ],
+  "cards": [
+    {"id": 1, "shot": "hook", "first": 12, "last": 88, "text": "No chips.\nHow does it pay?"},
+    {"id": 2, "shot": "handle", "first": 98, "last": 195, "text": "The handle loads a spring"},
+    {"id": 3, "shot": "handle", "first": 196, "last": 295, "text": "and retracts the sensing pins."},
+    {"id": 4, "shot": "kicker", "first": 310, "last": 470, "text": "A spring-loaded kicker\nwhips all three reels into motion."},
+    {"id": 5, "shot": "governor", "first": 488, "last": 605, "text": "A spinning fan times the stops"},
+    {"id": 6, "shot": "governor", "first": 606, "last": 740, "text": "dropping three pawls in order."},
+    {"id": 7, "shot": "profile", "first": 756, "last": 865, "text": "Behind every reel sits\na perforated steel disc."},
+    {"id": 8, "shot": "loss_proof", "first": 886, "last": 980, "text": "Solid steel blocks the pin"},
+    {"id": 9, "shot": "loss_proof", "first": 981, "last": 1075, "text": "one hole short of the latch."},
+    {"id": 10, "shot": "reset_spin", "first": 1088, "last": 1220, "text": "Now watch the third reel\nland on a Bell."},
+    {"id": 11, "shot": "win_proof", "first": 1246, "last": 1355, "text": "All three holes line up."},
+    {"id": 12, "shot": "win_proof", "first": 1356, "last": 1465, "text": "The pin slides past the mark."},
+    {"id": 13, "shot": "slide_drop", "first": 1478, "last": 1575, "text": "Extra travel trips the lever"},
+    {"id": 14, "shot": "slide_drop", "first": 1576, "last": 1675, "text": "and frees the brass coin slide."},
+    {"id": 15, "shot": "payoff", "first": 1692, "last": 1794, "text": "Steel geometry\ndecides every payout."},
+    {"id": 16, "shot": "outro", "first": 1806, "last": 1892, "text": "No code. Just steel.\nWhat should we open next?"}
+  ],
+  "takes": [
+    [1],
+    [2, 3],
+    [4],
+    [5, 6],
+    [7],
+    [8, 9],
+    [10],
+    [11, 12],
+    [13, 14],
+    [15],
+    [16]
+  ],
+  "production": {
+    "slug": "slot-machine",
+    "render_contract": "events-v1",
+    "builder": "build_slot_machine.py",
+    "deps": [
+      "motion_easing.py",
+      "slot_studio.py",
+      "slot_cabinet.py",
+      "slot_reels.py",
+      "slot_mechanism.py",
+      "slot_action.py"
+    ],
+    "ending_mode": "animated_outro",
+    "assets": [],
+    "environment_theme": "Mid-century casino machine repair bench",
+    "question": "How does a mechanical slot machine know when you won?",
+    "payoff": "Aligned disc holes let the feeler travel deeper and trip the brass coin slide.",
+    "physics": "Independent reels lock symbol strips, star wheels, and perforated payout discs in fixed angular registration; feeler travel is bounded by actual disc alignment.",
+    "environment": "Dark walnut repair bench, muted green felt mat, workshop lamps, and brass oil can.",
+    "camera": "Frontal payline hook, right-side cutaway arc, kicker macro, governor track, locked 85mm proof comparison, coin slide descent.",
+    "materials": "Jade enamel, polished nickel, black Bakelite, blued steel, satin perforated steel, aged brass.",
+    "cover": "HOW IT KNOWS YOU WON",
+    "cover_frame": 1295,
+    "title": "How a Mechanical Slot Machine Works",
+    "description": "No chips, no sensors. Watch how perforated steel discs and a single feeler pin decide every payout.",
+    "order": [
+      [
+        "hook_stop",
+        "handle_pull",
+        "kicker_snap",
+        "stop_1",
+        "stop_2",
+        "stop_3",
+        "feeler_block",
+        "win_align",
+        "feeler_pass",
+        "lever_trip",
+        "slide_release",
+        "coin_tray_1",
+        "coin_tray_2",
+        "coin_tray_3"
+      ]
+    ],
+    "checks": [
+      "handle_pull",
+      "kicker_snap",
+      "feeler_block",
+      "feeler_pass",
+      "coin_tray_1"
+    ],
+    "impacts": [
+      ["hook_stop", "click", -22],
+      ["handle_pull", "click-soft", -24],
+      ["kicker_snap", "metal", -19],
+      ["stop_1", "click", -21],
+      ["stop_2", "click", -21],
+      ["stop_3", "click", -21],
+      ["feeler_block", "metal", -20],
+      ["win_align", "click", -21],
+      ["feeler_pass", "click-soft", -23],
+      ["lever_trip", "metal", -19],
+      ["slide_release", "wood", -20],
+      ["coin_tray_1", "metal", -18],
+      ["coin_tray_2", "metal", -19],
+      ["coin_tray_3", "metal", -19]
+    ],
+    "caption_y": 220,
+    "cover_y": 240,
+    "caption_mode": "word_highlight",
+    "caption_highlight": "00FFFF",
+    "music": true,
+    "bgm_db": -27.0,
+    "notes": [
+      [14, 86, 540, 1480, "2 BELLS + 1 LEMON = NO PAYOUT", "FFED78"],
+      [105, 290, 540, 330, "SPRING LOAD", "FFED78"],
+      [490, 740, 540, 330, "STAGGERED STOPS", "66E9FF"],
+      [880, 1075, 540, 330, "BLOCKED AT 3RD DISC", "FF6E6E"],
+      [1245, 1465, 540, 330, "ALIGNED HOLES -> PAYOUT", "7BFF9C"],
+      [1806, 1904, 540, 1520, "COMMENT NEXT MACHINE", "66E9FF"]
+    ],
+    "stills": [22, 540, 910, 1295, 1750, 1860]
+  }
+}

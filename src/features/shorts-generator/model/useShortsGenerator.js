@@ -25,6 +25,7 @@ export function useShortsGenerator() {
   const [validation, setValidation] = useState(null)
   const [propResult, setPropResult] = useState(null)
   const [renderResult, setRenderResult] = useState(null)
+  const [criticReport, setCriticReport] = useState(null)
   const [busyAction, setBusyAction] = useState(null)
   const [error, setError] = useState('')
 
@@ -91,6 +92,13 @@ export function useShortsGenerator() {
     return data
   }), [blueprint, engine, runAction])
 
+  const runCritic = useCallback((slug) => runAction('critic', async () => {
+    const targetSlug = String(slug || blueprint?.id || '').trim()
+    const data = await postJson('/api/shorts-generator/critic', { slug: targetSlug, requireReview: false })
+    setCriticReport(data.report)
+    return data.report
+  }), [blueprint, runAction])
+
   return {
     capabilities,
     topic, setTopic,
@@ -103,11 +111,13 @@ export function useShortsGenerator() {
     validation,
     propResult,
     renderResult,
+    criticReport,
     busyAction,
     error,
     analyzeReference,
     generateScript,
     compileHeroProp,
-    buildAndRender
+    buildAndRender,
+    runCritic
   }
 }

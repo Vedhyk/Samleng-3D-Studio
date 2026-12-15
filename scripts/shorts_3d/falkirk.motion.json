@@ -1,0 +1,6 @@
+{
+  "touch":{"object":"Model vermilion rail","axis":"y","window":[-92,0],"min_px":85},
+  "seat":{"object":"Left brass shoe","axis":"y","window":[-100,0],"min_px":55},
+  "cross":{"object":"Red transom","axis":"-y","window":[-46,0],"min_px":95},
+  "clear":{"object":"Gate crown","axis":"y","window":[-32,-19],"min_px":24}
+}

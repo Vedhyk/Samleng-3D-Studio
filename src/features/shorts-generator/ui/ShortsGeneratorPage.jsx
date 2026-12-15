@@ -1,6 +1,7 @@
 import React from 'react'
 import CompleteBuild from './CompleteBuild.jsx'
 import AdvancedTools from './AdvancedTools.jsx'
+import CommandPalette from './CommandPalette.jsx'
 import Icon from './Icon.jsx'
 import { useShortsGenerator } from '../model/useShortsGenerator.js'
 import './shortsGenerator.css'
@@ -30,6 +31,7 @@ export function ShortsGeneratorPage() {
       <header className="app-bar">
         <span className="app-name">Samleng 3D Studio</span>
         <Readiness capabilities={vm.capabilities} />
+        <CommandPalette vm={vm} />
       </header>
       <main aria-label="3D shorts">
         <CompleteBuild />

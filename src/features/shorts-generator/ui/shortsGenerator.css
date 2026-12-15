@@ -70,3 +70,31 @@ tbody tr:hover { background: var(--raised); }
   .advanced-body { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); align-items: start; }
   .advanced-body > .status { grid-column: 1 / -1; }
 }
+
+/* Command palette */
+.cmd-trigger { font-size: var(--text-xs); padding-inline: var(--space-3); }
+.cmd-backdrop {
+  position: fixed; inset: 0; z-index: 20;
+  display: grid; place-items: start center; padding: var(--space-7) var(--space-4);
+  background: color-mix(in srgb, var(--ground) 72%, transparent);
+}
+.cmd-dialog {
+  width: min(100%, 34rem); display: grid; gap: var(--space-2);
+  padding: var(--space-3); border: 1px solid var(--line);
+  border-radius: var(--radius-surface); background: var(--surface);
+}
+.cmd-input {
+  width: 100%; min-height: var(--hit); padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--ground); color: var(--text); font-size: var(--text-sm);
+}
+.cmd-list { list-style: none; display: grid; gap: var(--space-1); max-height: 18rem; overflow: auto; margin: 0; padding: 0; }
+.cmd-item {
+  width: 100%; min-height: var(--hit); padding: var(--space-2) var(--space-3);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  border: 1px solid transparent; border-radius: var(--radius-control);
+  background: transparent; color: var(--text); font-size: var(--text-sm); text-align: left;
+}
+.cmd-item[data-active], .cmd-item:hover:not(:disabled) { background: var(--raised); border-color: var(--line); }
+.cmd-item:disabled { opacity: 0.48; cursor: not-allowed; }
+.cmd-group, .cmd-empty { font-size: var(--text-xs); color: var(--text-muted); padding: var(--space-2) var(--space-3); }

@@ -1,0 +1,262 @@
+{
+  "fps": 30,
+  "frames": 1920,
+  "creative_brief": {
+  "curiosity": "How do you get a tall mast across a road without making a single driver wait for a bridge to open?",
+  "visual_hook": "A vermilion sail moves above a yellow hatchback in a sliced open lake crossing.",
+  "hidden_mechanism": "A trough supported beyond the traffic lanes carries the navigation channel. The road dips beneath its floor.",
+  "visual_proof": "F1666. Sailboat keel, channel floor, air gap and moving yellow car line up vertically in the section.",
+  "creative_differentiation": "One Dutch lakeside landscape changes from a clearance experiment into a working two-route crossing.",
+  "payoff": "A level waterway has open sky for tall masts. Traffic can move under a boat at the same instant.",
+  "weakest_shot": "In the high aerial view check that the road actually disappears under the blue ribbon and returns on the other bank.",
+  "concepts": [
+    {
+      "title": "Race the car and the sailboat",
+      "accuracy": 5,
+      "clarity": 5,
+      "motion": 5,
+      "reason": "Two familiar shapes cross on mute and their order is easy to predict."
+    },
+    {
+      "title": "Follow a drop through the lake",
+      "accuracy": 3,
+      "clarity": 3,
+      "motion": 4,
+      "reason": "Flow direction is uncertain and the driver disappears."
+    },
+    {
+      "title": "Time lapse of the construction site",
+      "accuracy": 3,
+      "clarity": 4,
+      "motion": 5,
+      "reason": "Good scale but a speculative sequence obscures the conflict."
+    }
+  ],
+  "selected_concept": 0,
+  "selection_reason": "Keep the same colored vehicles through a hypothetical fixed span, a movable leaf and the simultaneous crossing.",
+  "failure_loops": [
+    {
+      "attempt": "Try a low fixed deck.",
+      "failure": "The mast reaches above the underside.",
+      "fix": "Pivot a leaf clear of the sailing path."
+    },
+    {
+      "attempt": "Lift the road for the boat.",
+      "failure": "The waiting car loses its path.",
+      "fix": "Lower the road and keep the navigation channel at lake level."
+    }
+  ]
+},
+  "shots": [
+    {"shot": "impossible", "first": 1, "last": 120, "picture": "Section, gold car under scarlet sail.", "audio": "First second without narration."},
+    {"shot": "lake", "first": 121, "last": 240, "picture": "Tilt down toward the crossing along the navigation route.", "audio": "Place the story."},
+    {"shot": "mast", "first": 241, "last": 420, "picture": "Test the mast against a low fixed span. Stop short.", "audio": "Let the blocked path register."},
+    {"shot": "leaf", "first": 421, "last": 600, "picture": "Pivot the road out of the way. The waiting driver stays put.", "audio": "Mechanical stop."},
+    {"shot": "dip", "first": 601, "last": 810, "picture": "Side elevation. Draw the road down, leave the waterline fixed.", "audio": "Explain the alternative."},
+    {"shot": "trough", "first": 811, "last": 960, "picture": "Land a U section across the two bearings.", "audio": "Concrete lands on the seats."},
+    {"shot": "fill", "first": 961, "last": 1110, "picture": "Reveal the blue channel volume between two upstands.", "audio": "Water wash."},
+    {"shot": "sail", "first": 1111, "last": 1290, "picture": "Track the boat between marker posts from above.", "audio": "Sail past the first markers."},
+    {"shot": "driver", "first": 1291, "last": 1440, "picture": "Follow traffic into the opening.", "audio": "Low road rumble."},
+    {"shot": "aerial", "first": 1441, "last": 1590, "picture": "Reveal the fixed span in the distance.", "audio": "Identify second route."},
+    {"shot": "proof", "first": 1591, "last": 1770, "picture": "Lock the section on the gold car meeting the keel.", "audio": "Pause at the crossing."},
+    {"shot": "sky", "first": 1771, "last": 1920, "picture": "Pull up into an aerial of both moving paths.", "audio": "End on the water."}
+  ],
+  "cards": [
+    {"id": 1, "first": 31, "last": 119, "shot": "impossible", "text": "That boat just sailed over a car."},
+    {"id": 2, "first": 122, "last": 180, "shot": "lake", "text": "Welcome to the Netherlands."},
+    {"id": 3, "first": 181, "last": 239, "shot": "lake", "text": "Even water gets a bridge."},
+    {"id": 4, "first": 245, "last": 301, "shot": "mast", "text": "But why put the water on top?"},
+    {"id": 5, "first": 302, "last": 358, "shot": "mast", "text": "Try a low bridge."},
+    {"id": 6, "first": 359, "last": 416, "shot": "mast", "text": "That mast won’t fit."},
+    {"id": 7, "first": 425, "last": 482, "shot": "leaf", "text": "Try a drawbridge."},
+    {"id": 8, "first": 483, "last": 540, "shot": "leaf", "text": "The boat gets through."},
+    {"id": 9, "first": 541, "last": 599, "shot": "leaf", "text": "But now the cars have to wait."},
+    {"id": 10, "first": 606, "last": 672, "shot": "dip", "text": "So flip the problem around."},
+    {"id": 11, "first": 673, "last": 740, "shot": "dip", "text": "Keep the lake level."},
+    {"id": 12, "first": 741, "last": 808, "shot": "dip", "text": "Dip the road underneath."},
+    {"id": 13, "first": 813, "last": 876, "shot": "trough", "text": "Hang on."},
+    {"id": 14, "first": 877, "last": 940, "shot": "trough", "text": "What keeps the lake off the road?"},
+    {"id": 15, "first": 963, "last": 1035, "shot": "fill", "text": "Imagine a concrete bathtub,"},
+    {"id": 16, "first": 1036, "last": 1108, "shot": "fill", "text": "with both ends missing."},
+    {"id": 17, "first": 1116, "last": 1157, "shot": "sail", "text": "Both ends meet the lake."},
+    {"id": 18, "first": 1158, "last": 1200, "shot": "sail", "text": "No gates."},
+    {"id": 19, "first": 1201, "last": 1243, "shot": "sail", "text": "No locks."},
+    {"id": 20, "first": 1244, "last": 1286, "shot": "sail", "text": "Just sail across."},
+    {"id": 21, "first": 1294, "last": 1341, "shot": "driver", "text": "Look up."},
+    {"id": 22, "first": 1342, "last": 1389, "shot": "driver", "text": "The floor of that channel"},
+    {"id": 23, "first": 1390, "last": 1438, "shot": "driver", "text": "is now your ceiling."},
+    {"id": 24, "first": 1445, "last": 1516, "shot": "aerial", "text": "Nearby, a fixed bridge"},
+    {"id": 25, "first": 1517, "last": 1588, "shot": "aerial", "text": "lets smaller boats pass beneath."},
+    {"id": 26, "first": 1595, "last": 1658, "shot": "proof", "text": "Watch the yellow car."},
+    {"id": 27, "first": 1687, "last": 1769, "shot": "proof", "text": "Neither one has to stop."},
+    {"id": 28, "first": 1775, "last": 1843, "shot": "sky", "text": "And above that mast?"},
+    {"id": 29, "first": 1844, "last": 1913, "shot": "sky", "text": "Nothing but sky."}
+  ],
+  "takes": [
+    [1],
+    [2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+    [10, 11, 12],
+    [13, 14],
+    [15, 16],
+    [17, 18, 19, 20],
+    [21, 22, 23],
+    [24, 25],
+    [26],
+    [27],
+    [28, 29]
+  ],
+  "events": {
+  "start": 1,
+  "meet": 22,
+  "halt": 390,
+  "open": 430,
+  "raised": 504,
+  "lower": 631,
+  "channel": 819,
+  "seat": 931,
+  "fill": 961,
+  "level": 1080,
+  "entry": 1301,
+  "passage": 1666,
+  "end": 1920
+},
+  "holds": [
+    
+  ],
+  "production": {
+  "slug": "water-over-cars",
+  "subject": "Veluwemeer aqueduct",
+  "builder": "build_water_crossing.py",
+  "render_contract": "events-v1",
+  "audio_deps": ["lake_sound.py"],
+  "deps": [
+    "lake_art.py",
+    "lake_traffic.py",
+    "lake_site.py",
+    "lake_shots.py",
+    "lake_detail.py"
+  ],
+  "assets": [
+    "tmp/pbr_assets/sky.exr"
+  ],
+  "question": "How do you get a tall mast across a road without making a single driver wait for a bridge to open?",
+  "payoff": "A level waterway has open sky for tall masts. Traffic can move under a boat at the same instant.",
+  "physics": "Illustrative section and compressed distances. Test the mast conflict, rotating deck, water line, floor support, road clearance and overlapping paths.",
+  "environment_theme": "Dutch lake district in summer",
+  "environment": "Canal markers, sloping grass banks, distant red roofs, turbines and a second bridge.",
+  "camera": "Wide vertical aerials alternate with close tracking views and a locked transverse section.",
+  "materials": "Weathered concrete, asphalt, rippled turquoise water, enamel car paint and bright fabric.",
+  "cover": "BOATS OVER CARS?",
+  "cover_frame": 1666,
+  "cover_y": 231,
+  "caption_y": 225,
+  "title": "Why the Netherlands Built a Bridge for Water Over Cars",
+  "description": "The Veluwemeer aqueduct near Harderwijk lets boats pass above the road. The first two bridge trials are hypothetical. The cutaway is schematic.",
+  "sources": [
+    "https://open.rijkswaterstaat.nl/@127409/aquaduct-veluwemeer-compleet-vernieuwde/",
+    "https://www.cementonline.nl/artikelen/aquaduct-veluwemeer-erop-en-eronder",
+    "https://varendoejesamen.nl/knooppunten/knooppunt-5-13-harderwijk"
+  ],
+  "order": [
+    [
+      "start",
+      "meet",
+      "halt",
+      "open",
+      "raised",
+      "lower",
+      "channel",
+      "seat",
+      "fill",
+      "level",
+      "entry",
+      "passage",
+      "end"
+    ]
+  ],
+  "checks": [
+    "raised",
+    "seat",
+    "passage"
+  ],
+  "impacts": [
+    [
+      "open",
+      "metal",
+      -32
+    ],
+    [
+      "raised",
+      "thump",
+      -24
+    ],
+    [
+      "seat",
+      "thump",
+      -21
+    ],
+    [
+      "passage",
+      "thump",
+      -31
+    ]
+  ],
+  "ambience": "veluwemeer",
+  "notes": [
+    [
+      130,
+      236,
+      540,
+      406,
+      "VELUWEMEER  /  NL",
+      "A9F7FF"
+    ],
+    [
+      249,
+      417,
+      540,
+      412,
+      "WHAT IF?    FIXED",
+      "FFFFFF"
+    ],
+    [
+      428,
+      589,
+      540,
+      412,
+      "WHAT IF?    LIFTING",
+      "FFFFFF"
+    ],
+    [
+      635,
+      801,
+      540,
+      414,
+      "DESIGN STUDY",
+      "FFFFFF"
+    ],
+    [
+      971,
+      1108,
+      540,
+      414,
+      "AQUEDUCT",
+      "9CF6FF"
+    ]
+  ],
+  "stills": [
+    30,
+    299,
+    465,
+    711,
+    874,
+    1008,
+    1391,
+    1650,
+    1690,
+    1905
+  ]
+}
+}

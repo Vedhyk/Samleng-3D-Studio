@@ -1,0 +1,26 @@
+{
+  "train_pass": {
+    "object": "SkytrainWindow_2",
+    "window": [0, 12],
+    "axis": "x",
+    "min_px": 10
+  },
+  "flood_hit": {
+    "object": "FloodPuddle",
+    "window": [-30, 30],
+    "axis": "-y",
+    "min_px": 2
+  },
+  "pump_start": {
+    "object": "RiserPulse_L_0",
+    "window": [6, 22],
+    "axis": "-y",
+    "min_px": 8
+  },
+  "proof_align": {
+    "object": "SkytrainWindow_2",
+    "window": [-8, 8],
+    "axis": "x",
+    "min_px": 8
+  }
+}
